@@ -33,7 +33,7 @@ order: 3
 
 <p><span>&nbsp;</span></p>
 
-<p><span><span>1、<strong>Econice <a href="https://www.bambooindustry.com" target="_blank">Bamboo Flooring</a></strong>认为，<strong>竹子的年龄可不是越大越好。最好的竹材年龄应该在4~6年，</strong>4年以下太小没成材，竹质太嫩;年龄9年的老毛竹皮太厚，使用起来较脆也不好。太嫩、太老都会影响竹地热地板的稳定。</span></span></p>
+<p><span><span>1、<strong>Econice</strong>认为，<strong>竹子的年龄可不是越大越好。最好的竹材年龄应该在4~6年，</strong>4年以下太小没成材，竹质太嫩;年龄9年的老毛竹皮太厚，使用起来较脆也不好。太嫩、太老都会影响竹地热地板的稳定。</span></span></p>
 
 <p><span>&nbsp;</span></p>
 
