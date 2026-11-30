@@ -19,6 +19,10 @@ const IMAGE_DIR = path.join(ROOT_DIR, 'public', 'd', 'file', 'news', '2026');
 const TITLES_FILE = path.join(ROOT_DIR, 'scripts', 'titles.json');
 const IMAGE_PROMPTS_FILE = path.join(ROOT_DIR, 'scripts', 'image-prompts.md');
 
+// 内置极简合法 JPEG 兜底数据（仅在仓库内无任何图片可用时自动生成）
+const FALLBACK_JPEG_BASE64 =
+  '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
+
 // ==================== 工具函数 ====================
 function ensureDir(dirPath) {
   if (!fs.existsSync(dirPath)) {
@@ -36,15 +40,42 @@ function getBeijingTimeString() {
   return `${datePart} ${timePart}`;
 }
 
-function findPlaceholderImage() {
-  const candidates = ['placeholder.jpg', 'placeholder.jpeg', 'placeholder.png', 'placeholder.webp'];
-  for (const name of candidates) {
-    const fullPath = path.join(IMAGE_DIR, name);
-    if (fs.existsSync(fullPath)) {
-      return { fullPath, ext: path.extname(name) };
-    }
+// 三层容错获取占位图：1.不区分大小写找 placeholder.* -> 2.复用同目录已有封面图 -> 3.自动生成内置占位图
+function prepareCoverImage(targetDiskPathWithoutExt) {
+  ensureDir(IMAGE_DIR);
+  const files = fs.existsSync(IMAGE_DIR) ? fs.readdirSync(IMAGE_DIR) : [];
+
+  // 第一层：不区分大小写查找 placeholder.jpg / placeholder.JPG / placeholder.png 等
+  const placeholderMatch = files.find((f) =>
+    /^placeholder\.(jpg|jpeg|png|webp)\$/i.test(f)
+  );
+  if (placeholderMatch) {
+    const ext = path.extname(placeholderMatch).toLowerCase();
+    const finalPath = `${targetDiskPathWithoutExt}${ext}`;
+    fs.copyFileSync(path.join(IMAGE_DIR, placeholderMatch), finalPath);
+    console.log(`已使用占位图 (${placeholderMatch}) 生成封面: ${finalPath}`);
+    return { finalPath, ext };
   }
-  throw new Error('未找到占位图片！请将占位图放入 public/d/file/news/2026/ 并命名为 placeholder.jpg 或 placeholder.png');
+
+  // 第二层：复用同目录下已有的历史封面图（如 93-shinei-zhudiban-fengmian.jpg）作为临时占位
+  const existingCover = files
+    .filter((f) => /\.(jpg|jpeg|png|webp)\$/i.test(f))
+    .sort()
+    .reverse()[0];
+  if (existingCover) {
+    const ext = path.extname(existingCover).toLowerCase();
+    const finalPath = `${targetDiskPathWithoutExt}${ext}`;
+    fs.copyFileSync(path.join(IMAGE_DIR, existingCover), finalPath);
+    console.log(`未检测到 placeholder 文件，已自动复用 ${existingCover} 作为临时占位封面: ${finalPath}`);
+    return { finalPath, ext };
+  }
+
+  // 第三层：目录为空时，自动写入内置标准 JPEG 文件作为占位
+  const ext = '.jpg';
+  const finalPath = `${targetDiskPathWithoutExt}${ext}`;
+  fs.writeFileSync(finalPath, Buffer.from(FALLBACK_JPEG_BASE64, 'base64'));
+  console.log(`目录内暂无可用图片，已自动生成内置占位封面: ${finalPath}`);
+  return { finalPath, ext };
 }
 
 function getNextArticleNumber(titlesList) {
@@ -112,7 +143,7 @@ function cleanArticleBody(body) {
 }
 
 // ==================== 提示词构建 ====================
-function buildPrompt({ nextNum, presetTitle, existingTitles, coverExt }) {
+function buildPrompt({ nextNum, presetTitle, existingTitles }) {
   const historyList = existingTitles.slice(-40).map((t) => `- ${t}`).join('\n');
   const topicInstruction = presetTitle
     ? `本次指定的选题方向/原标题为：【${presetTitle}】\n请严格围绕该方向与切入角度展开，并对标题进行 GEO 检索优化，确保核心关键词处于最靠前的位置。`
@@ -142,7 +173,7 @@ function buildPrompt({ nextNum, presetTitle, existingTitles, coverExt }) {
     '根据博文核心内容，编写一段用于生成封面图的详细提示词（建议包含英文生图描述 + 中文画面说明）。',
     '- 比例：16:9 横版高清商业摄影/产品视觉图。',
     `- 画面元素：展现竹地板质感、环保工艺或现代绿色人居空间细节，画面高级干净，可以自然融入“${BRAND_NAME}”或“YINAI”品牌标识文字。`,
-    `- 当前文章序号为第 ${nextNum} 篇，封面图扩展名为 ${coverExt}。`,
+    `- 当前文章序号为第 ${nextNum} 篇。`,
     '',
     '【四、输出格式要求（严格 JSON）】',
     '请务必只输出一个合法的 JSON 对象，不要包含 ```json 代码块包裹，也不要输出任何解释性文字。JSON 字段格式如下：',
@@ -288,8 +319,6 @@ async function main() {
   ensureDir(IMAGE_DIR);
   ensureDir(path.dirname(TITLES_FILE));
 
-  const placeholder = findPlaceholderImage();
-
   let titlesList = [];
   if (fs.existsSync(TITLES_FILE)) {
     titlesList = JSON.parse(fs.readFileSync(TITLES_FILE, 'utf-8'));
@@ -314,7 +343,6 @@ async function main() {
     nextNum,
     presetTitle,
     existingTitles,
-    coverExt: placeholder.ext,
   });
 
   let aiResponse;
@@ -330,13 +358,14 @@ async function main() {
   const slugSuffix = sanitizeSlugSuffix(result.slugSuffix, nextNum);
   const slugName = `${nextNum}-${slugSuffix}`;
   const shortCoverSlug = slugSuffix.split('-').slice(0, 4).join('-') || slugSuffix;
-  const coverFileName = `${nextNum}-${shortCoverSlug}-fengmian${placeholder.ext}`;
-  const coverWebPath = `/d/file/news/2026/${coverFileName}`;
-  const coverDiskPath = path.join(IMAGE_DIR, coverFileName);
-  const mdFilePath = path.join(NEWS_DIR, `${slugName}.md`);
+  const coverBaseName = `${nextNum}-${shortCoverSlug}-fengmian`;
+  const targetDiskPathWithoutExt = path.join(IMAGE_DIR, coverBaseName);
 
-  fs.copyFileSync(placeholder.fullPath, coverDiskPath);
-  console.log(`封面占位图已生成: ${coverDiskPath}`);
+  // 生成占位封面图并获取实际扩展名
+  const { ext } = prepareCoverImage(targetDiskPathWithoutExt);
+  const coverFileName = `${coverBaseName}${ext}`;
+  const coverWebPath = `/d/file/news/2026/${coverFileName}`;
+  const mdFilePath = path.join(NEWS_DIR, `${slugName}.md`);
 
   const escapeYamlStr = (str) => String(str || '').replace(/"/g, '\\"').trim();
   const cleanBody = cleanArticleBody(result.body);
