@@ -19,3 +19,19 @@
 ```
 
 ---
+
+## 第 95 篇 | 竹木地板开裂变形全解析：选材参数、安装工艺与保养要点
+
+- **发布时间**：2026-12-01 00:28:56（生成模型：`deepseek-flash`）
+- **对应 Slug**：`95-yinai-zhumudiban-kailie-bianxing-xuancai-baoyang`
+- **博文路径**：`src/content/news/95-yinai-zhumudiban-kailie-bianxing-xuancai-baoyang.md`
+- **图片名称**：`95-yinai-zhumudiban-kailie-bianxing-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/95-yinai-zhumudiban-kailie-bianxing-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/95-yinai-zhumudiban-kailie-bianxing-xuancai-baoyang`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 横版高清商业摄影，现代简约绿色人居客厅一角，浅色碳化侧压竹地板大面积铺陈，纹理细腻清晰，自然侧光从落地窗斜射形成柔和光影，地面旁放置竹材样品切块与含水率检测仪，背景为浅木色墙面与绿植虚化，画面高级干净、冷暖平衡，右下角自然融入 YINAI 宜耐地板品牌标识文字；英文提示：16:9 horizontal commercial interior photography, close-up of carbonized side-pressed bamboo flooring in a bright modern living room, fine natural grain texture, soft side daylight through floor-to-ceiling window, bamboo sample block and moisture meter beside, shallow depth of field, greenery blur in background, premium clean minimal style, subtle YINAI brand logo text bottom right, high resolution, realistic, no watermark.
+```
+
+---
