@@ -6,8 +6,9 @@ const SITE_DOMAIN = 'www.yinai.cn';
 const SITE_URL = 'https://www.yinai.cn';
 const BRAND_NAME = '宜耐地板';
 
-const PRIMARY_MODEL = 'gemini-4-hydrogen';
-const FALLBACK_MODELS = ['deepseek-flash', 'deepseek-chat'];
+const PRIMARY_GEMINI_MODEL = 'gemini-4-hydrogen';
+const DEEPSEEK_MODELS = ['deepseek-flash'];
+const FALLBACK_GEMINI_MODEL = 'gemini-3.8-flash';
 const GEMINI_MAX_RETRIES = 3;
 
 const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
@@ -43,7 +44,7 @@ function prepareCoverImage(targetDiskPathWithoutExt) {
 
   // 1. 不区分大小写匹配 placeholder.*，统一输出小写扩展名
   const placeholderMatch = files.find((f) =>
-    /^placeholder\.(jpg|jpeg|png|webp)\$/i.test(f)
+    /^placeholder\.(jpg|jpeg|png|webp)$/i.test(f)
   );
   if (placeholderMatch) {
     const rawExt = path.extname(placeholderMatch).toLowerCase();
@@ -59,7 +60,7 @@ function prepareCoverImage(targetDiskPathWithoutExt) {
 
   // 2. 兜底复用同目录下最新的有效封面图（大于 5KB）
   const validCovers = files
-    .filter((f) => /\.(jpg|jpeg|png|webp)\$/i.test(f))
+    .filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f))
     .filter((f) => fs.statSync(path.join(IMAGE_DIR, f)).size >= 5000)
     .sort()
     .reverse();
@@ -114,7 +115,7 @@ function collectExistingTitles(titlesList) {
     const files = fs.readdirSync(NEWS_DIR).filter((f) => f.endsWith('.md'));
     for (const file of files) {
       const content = fs.readFileSync(path.join(NEWS_DIR, file), 'utf-8');
-      const titleMatch = content.match(/^title:\s*["']?(.+?)["']?\s*\$/m);
+      const titleMatch = content.match(/^title:\s*["']?(.+?)["']?\s*$/m);
       if (titleMatch) {
         existing.add(titleMatch[1].trim());
       }
@@ -129,7 +130,7 @@ function sanitizeSlugSuffix(rawSlug, fallbackNum) {
     .replace(/^\d+-/, '')
     .replace(/[^a-z0-9-]+/g, '-')
     .replace(/-+/g, '-')
-    .replace(/^-|-\$/g, '');
+    .replace(/^-|-$/g, '');
   return cleaned || `yinai-zhudiban-article-${fallbackNum}`;
 }
 
@@ -195,7 +196,7 @@ function sleep(ms) {
 function parseModelJson(rawText) {
   let cleaned = String(rawText || '').trim();
   if (cleaned.startsWith('```')) {
-    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```\$/, '').trim();
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
   }
   const firstBrace = cleaned.indexOf('{');
   const lastBrace = cleaned.lastIndexOf('}');
@@ -209,15 +210,16 @@ function parseModelJson(rawText) {
   return parsed;
 }
 
-async function callGemini(prompt) {
+// 通用 Gemini 调用函数：主力与兜底模型统一开启 HIGH 思考等级
+async function callGeminiModel(model, label, maxRetries, prompt) {
   if (!GEMINI_API_KEY) {
     throw new Error('未配置 GEMINI_API_KEY 环境变量');
   }
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${PRIMARY_MODEL}:generateContent?key=${GEMINI_API_KEY}`;
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
 
-  for (let attempt = 1; attempt <= GEMINI_MAX_RETRIES; attempt++) {
+  for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
-      console.log(`[主力模型] 正在调用 ${PRIMARY_MODEL}（第 ${attempt}/${GEMINI_MAX_RETRIES} 次尝试）...`);
+      console.log(`[${label}] 正在调用 ${model} [思考等级: HIGH]（第 ${attempt}/${maxRetries} 次尝试）...`);
       const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
@@ -225,9 +227,14 @@ async function callGemini(prompt) {
           contents: [{ role: 'user', parts: [{ text: prompt }] }],
           generationConfig: {
             temperature: 0.7,
+            maxOutputTokens: 16384,
             responseMimeType: 'application/json',
+            thinkingConfig: {
+              thinkingLevel: 'HIGH',
+            },
           },
         }),
+        signal: AbortSignal.timeout(150000),
       });
 
       if (!response.ok) {
@@ -236,23 +243,30 @@ async function callGemini(prompt) {
       }
 
       const data = await response.json();
-      const text = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const text = parts
+        .filter((part) => !part.thought)
+        .map((part) => part.text || '')
+        .join('')
+        .trim();
+
       if (!text) {
         throw new Error('Gemini 响应内容为空');
       }
 
       const parsed = parseModelJson(text);
-      console.log(`[主力模型] ${PRIMARY_MODEL} 生成成功！`);
-      return { result: parsed, usedModel: PRIMARY_MODEL };
+      console.log(`[${label}] ${model} 生成成功！`);
+      return { result: parsed, usedModel: model };
     } catch (err) {
-      console.warn(`[主力模型] 第 ${attempt} 次失败: ${err.message}`);
-      if (attempt < GEMINI_MAX_RETRIES) {
+      const msg = err.name === 'AbortError' ? '请求超时（150秒）' : err.message;
+      console.warn(`[${label}] 第 ${attempt} 次失败: ${msg}`);
+      if (attempt < maxRetries) {
         await sleep(5000 * attempt);
       }
     }
   }
 
-  throw new Error(`${PRIMARY_MODEL} 连续 ${GEMINI_MAX_RETRIES} 次调用均失败`);
+  throw new Error(`${model} 连续 ${maxRetries} 次调用均失败`);
 }
 
 async function callDeepSeek(prompt) {
@@ -261,8 +275,8 @@ async function callDeepSeek(prompt) {
   }
   const url = 'https://api.deepseek.com/chat/completions';
 
-  for (const modelName of FALLBACK_MODELS) {
-    console.log(`[备用兜底] 正在尝试调用 ${modelName}...`);
+  for (const modelName of DEEPSEEK_MODELS) {
+    console.log(`[二级备用] 正在尝试调用 ${modelName}...`);
     for (let attempt = 1; attempt <= 2; attempt++) {
       try {
         const response = await fetch(url, {
@@ -280,9 +294,11 @@ async function callDeepSeek(prompt) {
               },
               { role: 'user', content: prompt },
             ],
+            max_tokens: 8192,
             temperature: 0.7,
             response_format: { type: 'json_object' },
           }),
+          signal: AbortSignal.timeout(150000),
         });
 
         if (!response.ok) {
@@ -297,10 +313,11 @@ async function callDeepSeek(prompt) {
         }
 
         const parsed = parseModelJson(text);
-        console.log(`[备用兜底] ${modelName} 生成成功！`);
+        console.log(`[二级备用] ${modelName} 生成成功！`);
         return { result: parsed, usedModel: modelName };
       } catch (err) {
-        console.warn(`[备用兜底] ${modelName} 第 ${attempt} 次失败: ${err.message}`);
+        const msg = err.name === 'AbortError' ? '请求超时（150秒）' : err.message;
+        console.warn(`[二级备用] ${modelName} 第 ${attempt} 次失败: ${msg}`);
         if (attempt < 2) {
           await sleep(4000);
         }
@@ -308,7 +325,7 @@ async function callDeepSeek(prompt) {
     }
   }
 
-  throw new Error('所有备用模型调用均失败');
+  throw new Error('所有 DeepSeek 备用模型调用均失败');
 }
 
 // ==================== 主流程 ====================
@@ -343,12 +360,18 @@ async function main() {
     existingTitles,
   });
 
+  // 三级调度：1) gemini-4-hydrogen(HIGH) -> 2) deepseek-flash -> 3) gemini-3.8-flash(HIGH)
   let aiResponse;
   try {
-    aiResponse = await callGemini(prompt);
+    aiResponse = await callGeminiModel(PRIMARY_GEMINI_MODEL, '主力模型', GEMINI_MAX_RETRIES, prompt);
   } catch (primaryErr) {
-    console.warn(`主力模型不可用（${primaryErr.message}），启动备用模型兜底...`);
-    aiResponse = await callDeepSeek(prompt);
+    console.warn(`主力模型不可用（${primaryErr.message}），切换至二级备用 deepseek-flash...`);
+    try {
+      aiResponse = await callDeepSeek(prompt);
+    } catch (secondaryErr) {
+      console.warn(`二级备用不可用（${secondaryErr.message}），切换至最终兜底 ${FALLBACK_GEMINI_MODEL}...`);
+      aiResponse = await callGeminiModel(FALLBACK_GEMINI_MODEL, '最终兜底', GEMINI_MAX_RETRIES, prompt);
+    }
   }
 
   const { result, usedModel } = aiResponse;
@@ -410,10 +433,10 @@ async function main() {
     `## 第 ${nextNum} 篇 | ${result.title.trim()}`,
     '',
     `- **发布时间**：${pubDate}（生成模型：\`${usedModel}\`）`,
-    `- **对应 Slug**：\`\${slugName}\``,
-    `- **博文路径**：\`src/content/news/\${slugName}.md\``,
+    `- **对应 Slug**：\`${slugName}\``,
+    `- **博文路径**：\`src/content/news/${slugName}.md\``,
     `- **图片名称**：\`${coverFileName}\``,
-    `- **图片保存路径**：\`public\${coverWebPath}\``,
+    `- **图片保存路径**：\`public${coverWebPath}\``,
     `- **官网预览地址**：\`${SITE_URL}/news/${slugName}\``,
     '- **16:9 封面图制作提示词**：',
     '',
