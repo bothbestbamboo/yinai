@@ -19,10 +19,6 @@ const IMAGE_DIR = path.join(ROOT_DIR, 'public', 'd', 'file', 'news', '2026');
 const TITLES_FILE = path.join(ROOT_DIR, 'scripts', 'titles.json');
 const IMAGE_PROMPTS_FILE = path.join(ROOT_DIR, 'scripts', 'image-prompts.md');
 
-// 内置极简合法 JPEG 兜底数据（仅在仓库内无任何图片可用时自动生成）
-const FALLBACK_JPEG_BASE64 =
-  '/9j/4AAQSkZJRgABAQEASABIAAD/2wBDAP//////////////////////////////////////////////////////////////////////////////////////wgALCAABAAEBAREA/8QAFBABAAAAAAAAAAAAAAAAAAAAAP/aAAgBAQABPxA=';
-
 // ==================== 工具函数 ====================
 function ensureDir(dirPath) {
   if (!fs.existsSync(dirPath)) {
@@ -40,42 +36,44 @@ function getBeijingTimeString() {
   return `${datePart} ${timePart}`;
 }
 
-// 三层容错获取占位图：1.不区分大小写找 placeholder.* -> 2.复用同目录已有封面图 -> 3.自动生成内置占位图
+// 强制输出小写扩展名，并校验图片有效大小（大于 5KB），防止空白图
 function prepareCoverImage(targetDiskPathWithoutExt) {
   ensureDir(IMAGE_DIR);
   const files = fs.existsSync(IMAGE_DIR) ? fs.readdirSync(IMAGE_DIR) : [];
 
-  // 第一层：不区分大小写查找 placeholder.jpg / placeholder.JPG / placeholder.png 等
+  // 1. 不区分大小写匹配 placeholder.*，统一输出小写扩展名
   const placeholderMatch = files.find((f) =>
     /^placeholder\.(jpg|jpeg|png|webp)\$/i.test(f)
   );
   if (placeholderMatch) {
-    const ext = path.extname(placeholderMatch).toLowerCase();
+    const rawExt = path.extname(placeholderMatch).toLowerCase();
+    const ext = rawExt === '.jpeg' ? '.jpg' : rawExt;
     const finalPath = `${targetDiskPathWithoutExt}${ext}`;
     fs.copyFileSync(path.join(IMAGE_DIR, placeholderMatch), finalPath);
+    if (fs.statSync(finalPath).size < 5000) {
+      throw new Error(`占位图片文件异常过小: ${finalPath}`);
+    }
     console.log(`已使用占位图 (${placeholderMatch}) 生成封面: ${finalPath}`);
     return { finalPath, ext };
   }
 
-  // 第二层：复用同目录下已有的历史封面图（如 93-shinei-zhudiban-fengmian.jpg）作为临时占位
-  const existingCover = files
+  // 2. 兜底复用同目录下最新的有效封面图（大于 5KB）
+  const validCovers = files
     .filter((f) => /\.(jpg|jpeg|png|webp)\$/i.test(f))
+    .filter((f) => fs.statSync(path.join(IMAGE_DIR, f)).size >= 5000)
     .sort()
-    .reverse()[0];
-  if (existingCover) {
-    const ext = path.extname(existingCover).toLowerCase();
+    .reverse();
+
+  if (validCovers.length > 0) {
+    const rawExt = path.extname(validCovers[0]).toLowerCase();
+    const ext = rawExt === '.jpeg' ? '.jpg' : rawExt;
     const finalPath = `${targetDiskPathWithoutExt}${ext}`;
-    fs.copyFileSync(path.join(IMAGE_DIR, existingCover), finalPath);
-    console.log(`未检测到 placeholder 文件，已自动复用 ${existingCover} 作为临时占位封面: ${finalPath}`);
+    fs.copyFileSync(path.join(IMAGE_DIR, validCovers[0]), finalPath);
+    console.log(`已自动复用有效封面图 (${validCovers[0]}) 作为临时占位: ${finalPath}`);
     return { finalPath, ext };
   }
 
-  // 第三层：目录为空时，自动写入内置标准 JPEG 文件作为占位
-  const ext = '.jpg';
-  const finalPath = `${targetDiskPathWithoutExt}${ext}`;
-  fs.writeFileSync(finalPath, Buffer.from(FALLBACK_JPEG_BASE64, 'base64'));
-  console.log(`目录内暂无可用图片，已自动生成内置占位封面: ${finalPath}`);
-  return { finalPath, ext };
+  throw new Error('public/d/file/news/2026/ 目录下未找到任何大于 5KB 的可用占位图');
 }
 
 function getNextArticleNumber(titlesList) {
@@ -361,7 +359,6 @@ async function main() {
   const coverBaseName = `${nextNum}-${shortCoverSlug}-fengmian`;
   const targetDiskPathWithoutExt = path.join(IMAGE_DIR, coverBaseName);
 
-  // 生成占位封面图并获取实际扩展名
   const { ext } = prepareCoverImage(targetDiskPathWithoutExt);
   const coverFileName = `${coverBaseName}${ext}`;
   const coverWebPath = `/d/file/news/2026/${coverFileName}`;

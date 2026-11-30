@@ -37,7 +37,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add src/content/news public/d/file/news/2026 scripts/titles.json scripts/image-prompts.md
+          git add -f src/content/news public/d/file/news/2026 scripts/titles.json scripts/image-prompts.md
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
