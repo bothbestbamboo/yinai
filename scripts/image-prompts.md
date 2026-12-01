@@ -35,3 +35,19 @@
 ```
 
 ---
+
+## 第 96 篇 | 户外重竹地板选型指南：宜耐高密度强耐候，景区栈道与市政园林露台实测解析
+
+- **发布时间**：2026-12-01 17:46:57（生成模型：`deepseek-flash`）
+- **对应 Slug**：`96-yinai-huwai-zhongzhu-diban-jingqu-zhandaoyu-lutai`
+- **博文路径**：`src/content/news/96-yinai-huwai-zhongzhu-diban-jingqu-zhandaoyu-lutai.md`
+- **图片名称**：`96-yinai-huwai-zhongzhu-diban-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/96-yinai-huwai-zhongzhu-diban-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/96-yinai-huwai-zhongzhu-diban-jingqu-zhandaoyu-lutai`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 horizontal high-end commercial photography, 4K ultra sharp: close-up hero shot of a dark carbonized heavy bamboo deck board with visible dense fiber grain and precision tongue-and-groove edge, installed on a modern mountain scenic walkway boardwalk, soft morning sunlight raking across the surface creating warm highlights and long shadows, blurred green bamboo forest and misty valley in the background, a few dew droplets on the anti-slip grooves, clean composition with shallow depth of field, natural wood tones plus fresh green, subtle engraved brand text "YINAI 宜耐地板" on the board edge, premium architectural material look, no people, no clutter, photorealistic, 16:9 aspect ratio. 中文画面说明：横版16:9，以深碳化户外重竹地板为视觉主体，突出高密度纤维纹理、四面企口与防滑槽细节；背景为晨光中的景区栈道与竹林远山，光影通透干净，画面自然融入“YINAI 宜耐地板”品牌标识，整体高级、专业、绿色人居质感。
+```
+
+---
