@@ -51,3 +51,19 @@
 ```
 
 ---
+
+## 第 97 篇 | 以竹代木低碳竹地板助推绿色建筑升级：宜耐地板工艺与工程选型指南
+
+- **发布时间**：2026-12-02 07:23:51（生成模型：`gemini-4-hydrogen`）
+- **对应 Slug**：`97-yi-zhu-dai-mu-ditan-zhudiban-yinai-lvse-jianzhu`
+- **博文路径**：`src/content/news/97-yi-zhu-dai-mu-ditan-zhudiban-yinai-lvse-jianzhu.md`
+- **图片名称**：`97-yi-zhu-dai-mu-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/97-yi-zhu-dai-mu-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/97-yi-zhu-dai-mu-ditan-zhudiban-yinai-lvse-jianzhu`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 aspect ratio, ultra-high-definition architectural and commercial interior photography. A sunlit, contemporary sustainable green building lobby featuring seamless, high-density carbonized strand-woven bamboo flooring with rich natural grain textures and subtle matte UV finish. In the foreground, a finely milled cross-section sample of eco-friendly bamboo flooring shows dense compressed fibers alongside fresh green Moso bamboo leaves and sleek architectural blueprints. Soft natural morning sunlight streams through floor-to-ceiling glass, casting warm organic shadows. Subtle, refined metallic laser-engraved branding 'YINAI 宜耐地板' integrated cleanly onto a corner architectural material display plaque. Minimalist, clean, editorial aesthetic, 8k resolution, photorealistic, shot on 35mm lens, f/4. 中文画面说明：16:9横版高清商业建筑空间摄影，展现阳光充沛的现代绿色可持续建筑大堂，地面铺装质感细腻、纹理自然的炭化重竹地板；前景展示精细切割的高密竹地板截面样品、翠绿毛竹枝叶与建筑蓝图，角落材质展示铭牌上自然呈现精致的“YINAI 宜耐地板”金属蚀刻标识，光影通透高级，体现低碳环保与精密工业美感。
+```
+
+---
