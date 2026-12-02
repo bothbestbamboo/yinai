@@ -67,3 +67,19 @@
 ```
 
 ---
+
+## 第 98 篇 | 竹木地板好打理又耐脏吗？懒人装修选型参数表与清洁实测指南
+
+- **发布时间**：2026-12-03 00:38:00（生成模型：`deepseek-flash`）
+- **对应 Slug**：`98-zhumudiban-lanren-zhuangxiu-haodali-naizang`
+- **博文路径**：`src/content/news/98-zhumudiban-lanren-zhuangxiu-haodali-naizang.md`
+- **图片名称**：`98-zhumudiban-lanren-zhuangxiu-haodali-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/98-zhumudiban-lanren-zhuangxiu-haodali-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/98-zhumudiban-lanren-zhuangxiu-haodali-naizang`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 horizontal high-end commercial product photography. A sunlit modern minimalist living room corner, low camera angle close to the floor, foreground shows a close-up of natural carbonized bamboo flooring with visible fine grain and satin UV-lacquer sheen, moisture droplets beading on the surface to suggest stain resistance; mid-ground a bare foot stepping on the warm-toned planks and a soft microfiber mop resting nearby; background softly blurred with light oak furniture, linen sofa, green plants and large window with sheer curtains, warm morning side light, shallow depth of field, ultra-clean composition, calm beige-green palette, photorealistic, 8K, no clutter, subtle embossed brand text 'YINAI 宜耐地板' on a small wooden floor sample board at the right edge. 中文画面说明：16:9横版高清商业摄影，低机位贴近地面拍摄现代简约客厅，前景为碳化竹木地板特写，纹理清晰、UV漆面呈半哑光泽，表面留有水珠体现耐污易打理；中景为赤脚踩踏与静置的微纤维拖把，背景虚化的原木家具、亚麻沙发与绿植，晨光侧逆光，整体干净高级，右侧木样板上自然呈现“宜耐地板 YINAI”品牌标识。
+```
+
+---
