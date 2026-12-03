@@ -83,3 +83,19 @@
 ```
 
 ---
+
+## 第 99 篇 | 户外重竹地板防开裂防腐全解析：宜耐室外铺装工艺与选型指南
+
+- **发布时间**：2026-12-03 12:31:49（生成模型：`deepseek-flash`）
+- **对应 Slug**：`99-yinai-huwai-zhongzhu-diban-shikai-fangfu-xuanxing`
+- **博文路径**：`src/content/news/99-yinai-huwai-zhongzhu-diban-shikai-fangfu-xuanxing.md`
+- **图片名称**：`99-yinai-huwai-zhongzhu-diban-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/99-yinai-huwai-zhongzhu-diban-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/99-yinai-huwai-zhongzhu-diban-shikai-fangfu-xuanxing`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 horizontal high-end commercial architectural photography, an outdoor bamboo deck terrace at golden hour, close-up foreground of a densified strand bamboo deck board with fine linear grain and crisp chamfered micro-V grooves, water droplets beading on the sealed surface, warm sunlight raking across the boards, background softly blurred modern courtyard with green plants, wooden pergola and a thin mist of rain, clean minimal composition, natural wood-and-stone color palette, shallow depth of field, ultra-detailed texture, 8K, professional product visualization; subtle laser-engraved brand mark "YINAI 宜耐地板" on the board near-edge and a small metal deck clip visible; Chinese caption: 画面为午后庭院中的宜耐户外重竹地板铺装特写，突出致密竹丝纹理、封闭涂装水珠效果与架空龙骨通风结构，暖调侧逆光，高级干净，自然融入宜耐地板/YINAI 品牌标识，16:9 横版。
+```
+
+---
