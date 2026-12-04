@@ -99,3 +99,19 @@
 ```
 
 ---
+
+## 第 100 篇 | 宜耐四大产品系列怎么选：家装与工程竹地板参数及方案解析
+
+- **发布时间**：2026-12-04 22:02:21（生成模型：`gemini-4-hydrogen`）
+- **对应 Slug**：`100-yinai-sida-xilie-jiazhuang-gongcheng-zhudiban-fangan`
+- **博文路径**：`src/content/news/100-yinai-sida-xilie-jiazhuang-gongcheng-zhudiban-fangan.md`
+- **图片名称**：`100-yinai-sida-xilie-jiazhuang-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/100-yinai-sida-xilie-jiazhuang-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/100-yinai-sida-xilie-jiazhuang-gongcheng-zhudiban-fangan`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9横版商业级建筑空间摄影与材质特写组合图（第100期专题封面）。画面左侧为现代极简主义绿色人居客厅与开放式工程展厅的过渡空间，温润的竹地板铺陈延伸至落地窗畔，自然天光柔和洒落在细腻的竹纤维纹理上；画面右侧近景特写展示四款不同截面工艺的竹地板样块整齐叠放（包含平压竹节纹、高密重竹截面、多层地暖锁扣结构及户外深碳化防滑槽纹）。展示台边缘自然融入简洁高级的拉丝古铜铭牌，清晰镌刻“宜耐地板 YINAI”品牌标识。整体色调呈现暖木色与沉稳灰绿，光影通透，工业细节感十足。English Prompt: Commercial architectural interior and material photography, 16:9 widescreen aspect ratio, split-focus composition. A serene modern eco-friendly living room and sleek commercial gallery floor seamlessly paved with warm natural bamboo flooring bathed in soft morning sunlight. In the foreground right, a crisp architectural flat-lay showcase of four distinct bamboo flooring cross-section samples: classic horizontal bamboo grain, high-density strand-woven bamboo, multi-layer underfloor heating click-lock profile, and deep-carbonized grooved outdoor bamboo decking. A subtle brushed bronze nameplate naturally placed at the edge engraved with 'YINAI 宜耐地板'. Ultra-detailed bamboo fiber texture, warm minimalist aesthetic, natural shadows, 8k resolution, photorealistic, shot on Hasselblad.
+```
+
+---
