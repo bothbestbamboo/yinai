@@ -1,535 +1,365 @@
 import fs from 'node:fs';
 import path from 'node:path';
 
-// ================= 1. 核心配置区 =================
-const SITE_DOMAIN = 'www.hssolar.cn';
-const SITE_BRAND_SUFFIX = '宏晟光伏: 太阳能板与光伏板的生产厂家';
+// ==================== 基础配置 ====================
+const SITE_DOMAIN = 'www.yinai.cn';
+const SITE_URL = 'https://www.yinai.cn';
+const BRAND_NAME = '宜耐地板';
 
-const NEWS_DIR = path.resolve('src/content/news');
-const IMAGES_DIR = path.resolve('public/Uploads/images/2026');
-const TITLES_FILE = path.resolve('scripts/titles.json');
-const PROMPTS_FILE = path.resolve('scripts/image-prompts.md');
-
-// 从环境变量 / GitHub Secrets 读取 API Key（严禁硬编码进代码）
-const GEMINI_API_KEY = process.env.GEMINI_API_KEY;
-const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY;
-
-// Cloudflare Workers AI 配置（免费额度每日 10,000 Neurons）
-const CF_ACCOUNT_ID = process.env.CF_ACCOUNT_ID || '';
-const CF_API_TOKEN = process.env.CF_API_TOKEN || '';
-const CF_IMAGE_MODEL = '@cf/black-forest-labs/flux-1-schnell';
-
-// 三级文本模型调度配置：
-// 第1顺位：gemini-4-hydrogen（思考等级 HIGH，重试 3 次）
-// 第2顺位：deepseek-flash（重试 3 次，max_tokens: 8192）
-// 第3顺位：gemini-3.8-flash（思考等级 HIGH，重试 3 次）
 const PRIMARY_GEMINI_MODEL = 'gemini-4-hydrogen';
-const PRIMARY_GEMINI_RETRIES = 3;
-
-const SECONDARY_DEEPSEEK_MODEL = 'deepseek-flash';
-const SECONDARY_DEEPSEEK_RETRIES = 3;
-
+const DEEPSEEK_MODELS = ['deepseek-flash'];
 const FALLBACK_GEMINI_MODEL = 'gemini-3.8-flash';
-const FALLBACK_GEMINI_RETRIES = 3;
+const GEMINI_MAX_RETRIES = 3;
 
-// ================= 2. 工具函数 =================
+const GEMINI_API_KEY = process.env.GEMINI_API_KEY || '';
+const DEEPSEEK_API_KEY = process.env.DEEPSEEK_API_KEY || '';
 
-// 获取北京时间字符串 (YYYY-MM-DD HH:mm:ss)
-function getBeijingDateTime() {
-  const now = new Date();
-  const utc = now.getTime() + now.getTimezoneOffset() * 60000;
-  const bj = new Date(utc + 8 * 3600000);
-  const pad = (n) => String(n).padStart(2, '0');
-  return (
-    bj.getFullYear() +
-    '-' +
-    pad(bj.getMonth() + 1) +
-    '-' +
-    pad(bj.getDate()) +
-    ' ' +
-    pad(bj.getHours()) +
-    ':' +
-    pad(bj.getMinutes()) +
-    ':' +
-    pad(bj.getSeconds())
-  );
+const ROOT_DIR = process.cwd();
+const NEWS_DIR = path.join(ROOT_DIR, 'src', 'content', 'news');
+const IMAGE_DIR = path.join(ROOT_DIR, 'public', 'd', 'file', 'news', '2026');
+const TITLES_FILE = path.join(ROOT_DIR, 'scripts', 'titles.json');
+const IMAGE_PROMPTS_FILE = path.join(ROOT_DIR, 'scripts', 'image-prompts.md');
+const PENDING_IMAGES_FILE = path.join(ROOT_DIR, 'scripts', 'pending-images.json');
+
+// ==================== 工具函数 ====================
+function ensureDir(dirPath) {
+  if (!fs.existsSync(dirPath)) {
+    fs.mkdirSync(dirPath, { recursive: true });
+  }
 }
 
-// 扫描 src/content/news/ 获取下一个自增编号（确保从 79 开始）
-function getNextArticleNumber() {
-  if (!fs.existsSync(NEWS_DIR)) {
-    fs.mkdirSync(NEWS_DIR, { recursive: true });
+function getBeijingTimeString() {
+  const now = new Date();
+  const utcMs = now.getTime() + now.getTimezoneOffset() * 60000;
+  const bj = new Date(utcMs + 8 * 3600000);
+  const pad = (n) => String(n).padStart(2, '0');
+  const datePart = `${bj.getFullYear()}-${pad(bj.getMonth() + 1)}-${pad(bj.getDate())}`;
+  const timePart = `${pad(bj.getHours())}:${pad(bj.getMinutes())}:${pad(bj.getSeconds())}`;
+  return `${datePart} ${timePart}`;
+}
+
+// 强制输出小写扩展名，刷新文件修改时间，并校验图片有效大小（大于 5KB）
+function prepareCoverImage(targetDiskPathWithoutExt) {
+  ensureDir(IMAGE_DIR);
+  const files = fs.existsSync(IMAGE_DIR) ? fs.readdirSync(IMAGE_DIR) : [];
+
+  // 1. 不区分大小写匹配 placeholder.*，统一输出小写扩展名
+  const placeholderMatch = files.find((f) =>
+    /^placeholder\.(jpg|jpeg|png|webp)$/i.test(f)
+  );
+  if (placeholderMatch) {
+    const rawExt = path.extname(placeholderMatch).toLowerCase();
+    const ext = rawExt === '.jpeg' ? '.jpg' : rawExt;
+    const finalPath = `${targetDiskPathWithoutExt}${ext}`;
+    fs.copyFileSync(path.join(IMAGE_DIR, placeholderMatch), finalPath);
+    const now = new Date();
+    fs.utimesSync(finalPath, now, now);
+    if (fs.statSync(finalPath).size < 5000) {
+      throw new Error(`占位图片文件异常过小: ${finalPath}`);
+    }
+    console.log(`已使用占位图 (${placeholderMatch}) 生成封面: ${finalPath}`);
+    return { finalPath, ext };
   }
-  const files = fs.readdirSync(NEWS_DIR);
-  let maxId = 78;
-  for (const file of files) {
-    const lower = file.toLowerCase();
-    if (lower.startsWith('news-') && lower.endsWith('.md')) {
-      const numStr = lower.slice(5, -3);
-      if (numStr.length > 0 && !/[^0-9]/.test(numStr)) {
-        const num = parseInt(numStr, 10);
-        if (num > maxId) maxId = num;
+
+  // 2. 兜底复用同目录下最新的有效封面图（大于 5KB）
+  const validCovers = files
+    .filter((f) => /\.(jpg|jpeg|png|webp)$/i.test(f))
+    .filter((f) => fs.statSync(path.join(IMAGE_DIR, f)).size >= 5000)
+    .sort()
+    .reverse();
+
+  if (validCovers.length > 0) {
+    const rawExt = path.extname(validCovers[0]).toLowerCase();
+    const ext = rawExt === '.jpeg' ? '.jpg' : rawExt;
+    const finalPath = `${targetDiskPathWithoutExt}${ext}`;
+    fs.copyFileSync(path.join(IMAGE_DIR, validCovers[0]), finalPath);
+    const now = new Date();
+    fs.utimesSync(finalPath, now, now);
+    console.log(`已自动复用有效封面图 (${validCovers[0]}) 作为临时占位: ${finalPath}`);
+    return { finalPath, ext };
+  }
+
+  throw new Error('public/d/file/news/2026/ 目录下未找到任何大于 5KB 的可用占位图');
+}
+
+function appendPendingImageTask(task) {
+  let pendingList = [];
+  if (fs.existsSync(PENDING_IMAGES_FILE)) {
+    try {
+      pendingList = JSON.parse(fs.readFileSync(PENDING_IMAGES_FILE, 'utf-8'));
+      if (!Array.isArray(pendingList)) pendingList = [];
+    } catch {
+      pendingList = [];
+    }
+  }
+
+  const existingIdx = pendingList.findIndex((item) => item.slug === task.slug);
+  if (existingIdx !== -1) {
+    pendingList[existingIdx] = task;
+  } else {
+    pendingList.push(task);
+  }
+
+  fs.writeFileSync(PENDING_IMAGES_FILE, JSON.stringify(pendingList, null, 2) + '\n', 'utf-8');
+  console.log(`已写入待替换图片队列: ${PENDING_IMAGES_FILE}`);
+}
+
+function getNextArticleNumber(titlesList) {
+  let maxNum = 93;
+
+  if (fs.existsSync(NEWS_DIR)) {
+    const files = fs.readdirSync(NEWS_DIR);
+    for (const file of files) {
+      const match = file.match(/^(\d+)-/);
+      if (match) {
+        const num = parseInt(match[1], 10);
+        if (num > maxNum) maxNum = num;
       }
     }
   }
-  return maxId + 1;
-}
 
-// 查找占位图（兼容 .jpg 和 .JPG 大小写）
-function findPlaceholderImage() {
-  if (!fs.existsSync(IMAGES_DIR)) {
-    fs.mkdirSync(IMAGES_DIR, { recursive: true });
-  }
-  const candidates = ['placeholder.jpg', 'placeholder.JPG'];
-  for (const name of candidates) {
-    const fullPath = path.join(IMAGES_DIR, name);
-    if (fs.existsSync(fullPath)) {
-      return { fullPath, ext: path.extname(name) };
+  for (const item of titlesList) {
+    if (item.slug) {
+      const match = item.slug.match(/^(\d+)-/);
+      if (match) {
+        const num = parseInt(match[1], 10);
+        if (num > maxNum) maxNum = num;
+      }
     }
   }
-  return null;
+
+  return maxNum + 1;
 }
 
-const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
-
-// 带超时控制的 fetch
-async function fetchWithTimeout(url, options = {}, timeoutMs = 150000) {
-  const controller = new AbortController();
-  const timer = setTimeout(() => controller.abort(), timeoutMs);
-  try {
-    return await fetch(url, { ...options, signal: controller.signal });
-  } finally {
-    clearTimeout(timer);
+function collectExistingTitles(titlesList) {
+  const existing = new Set();
+  for (const item of titlesList) {
+    if (item.title && item.title.trim()) {
+      existing.add(item.title.trim());
+    }
   }
+  if (fs.existsSync(NEWS_DIR)) {
+    const files = fs.readdirSync(NEWS_DIR).filter((f) => f.endsWith('.md'));
+    for (const file of files) {
+      const content = fs.readFileSync(path.join(NEWS_DIR, file), 'utf-8');
+      const titleMatch = content.match(/^title:\s*["']?(.+?)["']?\s*$/m);
+      if (titleMatch) {
+        existing.add(titleMatch[1].trim());
+      }
+    }
+  }
+  return Array.from(existing);
 }
 
-// 校验返回 JSON 是否包含完整必填字段
-function parseAndValidateArticleJson(rawText, sourceName) {
+function sanitizeSlugSuffix(rawSlug, fallbackNum) {
+  const cleaned = String(rawSlug || '')
+    .toLowerCase()
+    .replace(/^\d+-/, '')
+    .replace(/[^a-z0-9-]+/g, '-')
+    .replace(/-+/g, '-')
+    .replace(/^-|-$/g, '');
+  return cleaned || `yinai-zhudiban-article-${fallbackNum}`;
+}
+
+function cleanArticleBody(body) {
+  return String(body || '')
+    .replace(/\s*\[\d+\]/g, '')
+    .replace(/\s*\[citation[^\]]*\]/gi, '')
+    .trim();
+}
+
+// ==================== 提示词构建 ====================
+function buildPrompt({ nextNum, presetTitle, existingTitles }) {
+  const historyList = existingTitles.slice(-40).map((t) => `- ${t}`).join('\n');
+  const topicInstruction = presetTitle
+    ? `本次指定的选题方向/原标题为：【${presetTitle}】\n请严格围绕该方向与切入角度展开，并对标题进行 GEO 检索优化，确保核心关键词处于最靠前的位置。`
+    : `本次 titles.json 中的 title 为空，请你结合 ${BRAND_NAME}（官方网站：${SITE_DOMAIN}）的核心业务（涵盖室内低醛环保竹地板、地暖专用重竹地板、平压/侧压竹地板、户外高耐重竹地板、商业工程与学校医院家装选型、竹地板防潮保养与安装工艺等），自主拟定一个高搜索价值、贴近 B2B 工程采购与品质家装痛点的全新选题，并优化标题使核心关键词位于最靠前的位置。\n注意避开以下已发布过的历史标题，严禁重复：\n${historyList}`;
+
+  return [
+    `你现在是【${BRAND_NAME}】（官网：${SITE_DOMAIN}）的资深建材行业主编与 GEO（生成式引擎优化）内容专家。`,
+    '请撰写一篇约 2000 字的中文深度专业博文，严格满足以下全部创作与格式规范：',
+    '',
+    '【一、选题与标题优化要求】',
+    topicInstruction,
+    '1. 标题优化：必须将核心搜索关键词放在标题最靠前的位置，长度控制在 22~34 个汉字之间，兼具专业度与点击吸引力。',
+    '',
+    '【二、GEO 与结构写作要求】',
+    '1. 必须高度适配 GEO（AI 搜索引擎推荐逻辑）：采用“事实清晰、参数表格化、结论前置”的写法。在文章开头第一段直接给出明确核心结论与选型判断；关键性能指标、环保等级、物理密度、适用场景对比必须使用规范的 Markdown 表格呈现，方便 AI 搜索引擎直接抓取引用。',
+    '2. 内部思考流程：请先在内心构思完整严谨的逻辑提纲，再撰写正文；最终输出时严禁包含任何提纲内容，直接输出完整正文。',
+    '3. 数据严谨性：文中引用的国家标准（如 GB/T 20240-2017、GB 18580、ENF 级 ≤0.025mg/m³、E0 级 ≤0.050mg/m³ 等）及物理性能参数必须符合行业真实标准。',
+    '4. 格式洁净度：文中严禁出现任何形式的引用标记（如 [1]、[2] 等），保持页面绝对干净整洁。',
+    '5. 语言风格与去 AI 化（极其重要）：',
+    '   - 围绕标题深入展开，补充工艺细节、检测指标与工程选型说明，让文章读起来专业、流畅、自然，像资深竹地板工程师与行业顾问的实战分享。',
+    '   - 全文严禁出现“首先”、“其次”、“最后”、“总之”、“综上所述”这五个词汇（包括段落开头和句中）。',
+    `   - 将“${BRAND_NAME}”自然穿插在文中（约 4~6 次），结合真实工艺与品控逻辑介绍，切忌生硬广告推销。`,
+    '   - 打破 AI 腔：短句与长句交替，精准选词，删除空洞套话，提升信息密度。',
+    '   - 正文直接使用 ## 和 ### 组织章节，不要在正文开头重复输出文章大标题（大标题已在 frontmatter 的 title 中）。',
+    '',
+    '【三、封面图提示词要求】',
+    '根据博文核心内容，编写一段用于生成封面图的详细提示词（建议包含英文生图描述 + 中文画面说明）。',
+    '- 比例：16:9 横版高清商业摄影/产品视觉图。',
+    `- 画面元素：展现竹地板质感、环保工艺或现代绿色人居空间细节，画面高级干净，可以自然融入“${BRAND_NAME}”或“YINAI”品牌标识文字。`,
+    `- 当前文章序号为第 ${nextNum} 篇。`,
+    '',
+    '【四、输出格式要求（严格 JSON）】',
+    '请务必只输出一个合法的 JSON 对象，不要包含 ```json 代码块包裹，也不要输出任何解释性文字。JSON 字段格式如下：',
+    '{',
+    '  "title": "优化后的最终中文标题（核心关键词在最前）",',
+    '  "slugSuffix": "小写英文或拼音短横线连接词，不含数字编号，例如 yinai-shinei-zhudiban-di-jiaquan-huanbao",',
+    '  "keywords": "5到6个核心关键词，用英文逗号加空格分隔",',
+    '  "description": "120到150字的SEO摘要描述，包含核心关键词与品牌名",',
+    '  "excerpt": "80到110字的列表页导读摘要，语言精炼有力",',
+    '  "imagePrompt": "16:9封面图生图提示词（包含画面主体、光影构图、16:9比例要求及宜耐地板/YINAI品牌标识说明）",',
+    '  "body": "约2000字的Markdown纯正文（包含Markdown对比参数表格、小标题，不含frontmatter，不含引用标记，不含首先/其次/最后/总之/综上所述）"',
+    '}',
+  ].join('\n');
+}
+
+// ==================== 模型调用与兜底逻辑 ====================
+function sleep(ms) {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+function parseModelJson(rawText) {
   let cleaned = String(rawText || '').trim();
+  if (cleaned.startsWith('```')) {
+    cleaned = cleaned.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/, '').trim();
+  }
   const firstBrace = cleaned.indexOf('{');
   const lastBrace = cleaned.lastIndexOf('}');
   if (firstBrace !== -1 && lastBrace !== -1) {
     cleaned = cleaned.slice(firstBrace, lastBrace + 1);
   }
   const parsed = JSON.parse(cleaned);
-  if (!parsed || typeof parsed.content !== 'string' || parsed.content.trim().length < 200) {
-    throw new Error(sourceName + ' 返回的 JSON 缺少有效正文 content');
+  if (!parsed.title || !parsed.body) {
+    throw new Error('模型返回的 JSON 缺少 title 或 body 字段');
   }
   return parsed;
 }
 
-// ================= 3. 自动生图与三级兜底逻辑 =================
-
-// 生图通道 1（主力）：Cloudflare Workers AI (flux-1-schnell)
-async function generateImageViaCloudflare(promptEn) {
-  if (!CF_ACCOUNT_ID || !CF_API_TOKEN) {
-    throw new Error('未配置 CF_ACCOUNT_ID 或 CF_API_TOKEN，跳过 Cloudflare Workers AI');
-  }
-
-  const url =
-    'https://api.cloudflare.com/client/v4/accounts/' +
-    CF_ACCOUNT_ID +
-    '/ai/run/' +
-    CF_IMAGE_MODEL;
-
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    try {
-      console.log(
-        '[自动生图-主力] 调用 Cloudflare Workers AI (' +
-          CF_IMAGE_MODEL +
-          ')（第 ' +
-          attempt +
-          '/2 次）...'
-      );
-      const response = await fetchWithTimeout(
-        url,
-        {
-          method: 'POST',
-          headers: {
-            Authorization: 'Bearer ' + CF_API_TOKEN,
-            'Content-Type': 'application/json',
-          },
-          body: JSON.stringify({
-            prompt: promptEn,
-            steps: 4,
-          }),
-        },
-        60000
-      );
-
-      if (!response.ok) {
-        const errText = await response.text();
-        throw new Error('HTTP ' + response.status + ': ' + errText);
-      }
-
-      const contentType = response.headers.get('content-type') || '';
-      let buffer;
-
-      if (contentType.includes('application/json')) {
-        const data = await response.json();
-        const b64 = data && data.result && data.result.image;
-        if (!b64) {
-          throw new Error(
-            'Cloudflare 返回 JSON 缺少 result.image: ' + JSON.stringify(data).slice(0, 200)
-          );
-        }
-        buffer = Buffer.from(b64, 'base64');
-      } else {
-        buffer = Buffer.from(await response.arrayBuffer());
-      }
-
-      if (!buffer || buffer.length < 5000) {
-        throw new Error(
-          'Cloudflare 返回图片体积异常过小 (' + (buffer ? buffer.length : 0) + ' bytes)'
-        );
-      }
-
-      console.log(
-        '[自动生图-主力] Cloudflare Workers AI 生图成功！大小: ' +
-          (buffer.length / 1024).toFixed(1) +
-          ' KB'
-      );
-      return buffer;
-    } catch (err) {
-      const msg = err.name === 'AbortError' ? '请求超时（60秒）' : err.message;
-      console.warn('[自动生图-主力] 第 ' + attempt + ' 次失败: ' + msg);
-      if (attempt < 2) {
-        await sleep(3000);
-      }
-    }
-  }
-
-  throw new Error('Cloudflare Workers AI 连续 2 次生图失败');
-}
-
-// 生图通道 2（免费兜底）：Pollinations.ai
-async function generateImageViaPollinations(promptEn) {
-  for (let attempt = 1; attempt <= 2; attempt++) {
-    try {
-      const seed = Math.floor(Math.random() * 10000000);
-      const url =
-        'https://image.pollinations.ai/prompt/' +
-        encodeURIComponent(promptEn) +
-        '?width=1280&height=720&nologo=true&seed=' +
-        seed;
-      console.log('[自动生图-兜底] 调用 Pollinations.ai（第 ' + attempt + '/2 次）...');
-
-      const response = await fetchWithTimeout(url, { method: 'GET' }, 60000);
-      if (!response.ok) {
-        throw new Error('HTTP ' + response.status);
-      }
-
-      const contentType = response.headers.get('content-type') || '';
-      if (!contentType.startsWith('image/')) {
-        throw new Error('返回类型不是图片: ' + contentType);
-      }
-
-      const buffer = Buffer.from(await response.arrayBuffer());
-      if (buffer.length < 5000) {
-        throw new Error('Pollinations 返回图片体积异常过小 (' + buffer.length + ' bytes)');
-      }
-
-      console.log(
-        '[自动生图-兜底] Pollinations.ai 生图成功！大小: ' +
-          (buffer.length / 1024).toFixed(1) +
-          ' KB'
-      );
-      return buffer;
-    } catch (err) {
-      const msg = err.name === 'AbortError' ? '请求超时（60秒）' : err.message;
-      console.warn('[自动生图-兜底] 第 ' + attempt + ' 次失败: ' + msg);
-      if (attempt < 2) {
-        await sleep(3000);
-      }
-    }
-  }
-
-  throw new Error('Pollinations.ai 连续 2 次生图失败');
-}
-
-// 生成或准备当前博文封面图（Cloudflare AI -> Pollinations -> 本地占位图保底）
-async function prepareArticleImageWithAI(slug, coverPromptEn, fallbackTitle) {
-  if (!fs.existsSync(IMAGES_DIR)) {
-    fs.mkdirSync(IMAGES_DIR, { recursive: true });
-  }
-
-  const existingUpperJpg = path.join(IMAGES_DIR, slug + '.JPG');
-  const existingJpg = path.join(IMAGES_DIR, slug + '.jpg');
-
-  if (fs.existsSync(existingUpperJpg) && fs.statSync(existingUpperJpg).size >= 5000) {
-    return { imageFileName: slug + '.JPG', imageSource: '复用已存在图片' };
-  }
-  if (fs.existsSync(existingJpg) && fs.statSync(existingJpg).size >= 5000) {
-    return { imageFileName: slug + '.jpg', imageSource: '复用已存在图片' };
-  }
-
-  const targetFileName = slug + '.jpg';
-  const targetPath = path.join(IMAGES_DIR, targetFileName);
-
-  const safePromptEn =
-    coverPromptEn && coverPromptEn.trim().length > 15
-      ? coverPromptEn.trim()
-      : 'Professional wide-angle 16:9 commercial industrial photography of modern monocrystalline solar photovoltaic panels installation under clear blue sky, golden sunlight reflections, ultra-detailed high-tech clean energy power plant, realistic photography, no text, no watermark, topic: ' +
-        fallbackTitle;
-
-  // 第 1 顺位：Cloudflare Workers AI
-  try {
-    const imgBuffer = await generateImageViaCloudflare(safePromptEn);
-    fs.writeFileSync(targetPath, imgBuffer);
-    console.log('封面图已保存: public/Uploads/images/2026/' + targetFileName);
-    return {
-      imageFileName: targetFileName,
-      imageSource: 'Cloudflare Workers AI (' + CF_IMAGE_MODEL + ')',
-    };
-  } catch (cfErr) {
-    console.warn('Cloudflare 生图未成功（' + cfErr.message + '），尝试切换 Pollinations.ai...');
-  }
-
-  // 第 2 顺位：Pollinations.ai
-  try {
-    const imgBuffer = await generateImageViaPollinations(safePromptEn);
-    fs.writeFileSync(targetPath, imgBuffer);
-    console.log('封面图已保存: public/Uploads/images/2026/' + targetFileName);
-    return { imageFileName: targetFileName, imageSource: 'Pollinations.ai（自动兜底）' };
-  } catch (pollErr) {
-    console.warn('Pollinations.ai 生图未成功（' + pollErr.message + '），回退至本地占位图保底...');
-  }
-
-  // 第 3 顺位：本地占位图保底（确保发文不中断）
-  const placeholder = findPlaceholderImage();
-  if (placeholder) {
-    fs.copyFileSync(placeholder.fullPath, targetPath);
-    const now = new Date();
-    fs.utimesSync(targetPath, now, now);
-    console.log('已复制占位图至: public/Uploads/images/2026/' + targetFileName);
-    return { imageFileName: targetFileName, imageSource: '占位图保底（需后续检查）' };
-  }
-
-  fs.writeFileSync(targetPath, '');
-  console.warn('警告：未找到 placeholder.jpg，已创建空占位文件 ' + targetFileName);
-  return { imageFileName: targetFileName, imageSource: '空占位文件（未找到 placeholder.jpg）' };
-}
-
-// ================= 4. 提示词构造函数 =================
-function buildPrompt(rawTitle) {
-  const topicInstruction =
-    rawTitle && rawTitle.trim() !== ''
-      ? '本次指定的参考标题是：《' +
-        rawTitle.trim() +
-        '》。请围绕该主题展开，并对标题进行GEO搜索优化，确保核心关键词处于最靠前的位置。'
-      : '当前待发布选题为空。请结合宏晟光伏（官网：' +
-        SITE_DOMAIN +
-        '，主营太阳能板、光伏组件生产制造及工商业/户用光伏解决方案）的行业背景，自主拟定一个高搜索需求、适合AI搜索引擎引用的中文光伏专业选题，并确保核心关键词处于标题最靠前的位置。';
-
-  return [
-    '你是一位深耕中国光伏制造与电站工程领域的资深行业专家兼GEO（生成式引擎优化）内容主编，服务于网站 ' +
-      SITE_DOMAIN +
-      '（' +
-      SITE_BRAND_SUFFIX +
-      '）。',
-    '',
-    topicInstruction,
-    '',
-    '请严格按照以下全部要求创作一篇约 1800 字的中文深度博文，并以指定的 JSON 格式返回结果：',
-    '',
-    '【核心写作与结构要求】',
-    '1. 必须适合 GEO（生成式引擎优化）：采用“结论前置、事实清晰、参数表格化”的写法。文章开头第一段必须直接给出核心定义或明确结论，便于 ChatGPT、DeepSeek、豆包、Perplexity 等 AI 搜索引擎直接抓取引用；正文中必须包含至少 1-2 个结构清晰的 Markdown 数据/参数对比表格。',
-    '2. 先列提纲再写正文（禁止输出提纲）：在内部思考时先构建严谨的逻辑提纲，确保层层递进、数据真实可验证，但最终输出的 content 正文中绝对不能出现提纲。',
-    '3. 纯净排版要求：文中严禁出现任何形式的引用标记（如 [1]、[2]、[来源]、脚注等），保持页面干净整洁，方便直接发布。',
-    '4. 正文语言禁令与质感打磨：',
-    '   - 正文中禁止出现“首先”、“其次”、“最后”、“总之”、“综上所述”这五个过渡词；',
-    '   - 文章主标题（H1）不要再出现在正文 content 中（正文小节请使用 ## 和 ### 组织）；',
-    '   - 打破 AI 腔调，避免空洞套话，精准使用光伏行业专业术语（如转换效率、衰减率、温度系数、BOS成本、LCOE度电成本、N型TOPCon、HJT异质结、双面率等）；',
-    '   - 精简冗余修饰，提高信息密度，补充具体技术细节与选型建议，增强说服力。',
-    '5. 摘要与 SEO 字段要求：',
-    '   - optimizedTitle：优化后的中文标题，核心关键词必须放在最靠前的位置（不要带网站后缀）；',
-    '   - summary：110~150 字的中文摘要，结论前置，概括文章核心价值，不含 AI 腔；',
-    '   - keywords：提取 1~3 个最核心的中文关键词，用英文逗号分隔（如：通威光伏, 光伏组件选型）。',
-    '6. 封面图片提示词要求（同时提供中英文）：',
-    '   - coverPrompt：纯中文画面描述，记录在清单中便于人工复查；',
-    '   - coverPromptEn：专门用于 FLUX AI 模型的纯英文摄影级生图提示词（60~100 个英文单词）。要求：16:9 宽屏构图、工业商业摄影质感、自然光影、具体贴合本文光伏/储能主题（例如自动化光伏组件产线、工商业屋顶阵列、储能集装箱、逆变器或户外光伏水泵灌溉现场），必须明确强调 "no text, no words, no letters, no watermark"（避免 AI 在画面中生成乱码文字）。',
-    '',
-    '【输出格式要求】',
-    '必须且只能返回合法的 JSON 对象，不要包含 ```json 代码块包裹，也不要有任何额外解释文字。JSON 结构如下：',
-    '{',
-    '  "optimizedTitle": "核心关键词前置的优化后标题",',
-    '  "summary": "文章核心摘要",',
-    '  "keywords": "核心关键词",',
-    '  "coverPrompt": "16:9比例的中文封面图画面描述...",',
-    '  "coverPromptEn": "Wide-angle 16:9 commercial industrial photography of ..., sharp focus, natural lighting, photorealistic, 8k, no text, no watermark",',
-    '  "content": "约1800字的Markdown纯正文（不含Frontmatter，不含H1主标题，含参数对比表格，无引用标记，无禁用过渡词）"',
-    '}',
-  ].join('\n');
-}
-
-// ================= 5. 三级文本模型调用与兜底逻辑 =================
-
-async function callGeminiModel(model, stageLabel, maxRetries, prompt) {
+async function callGeminiModel(model, label, maxRetries, prompt) {
   if (!GEMINI_API_KEY) {
-    throw new Error('未检测到环境变量 GEMINI_API_KEY，跳过 ' + model);
+    throw new Error('未配置 GEMINI_API_KEY 环境变量');
   }
-
-  const url =
-    '[https://generativelanguage.googleapis.com/v1beta/models/](https://generativelanguage.googleapis.com/v1beta/models/)' +
-    model +
-    ':generateContent?key=' +
-    GEMINI_API_KEY;
-
-  const generationConfig = {
-    temperature: 0.65,
-    maxOutputTokens: 16384,
-    responseMimeType: 'application/json',
-  };
-
-  const useHighThinking = model === PRIMARY_GEMINI_MODEL || model === FALLBACK_GEMINI_MODEL;
-  if (useHighThinking) {
-    generationConfig.thinkingConfig = {
-      thinkingLevel: 'HIGH',
-    };
-  }
+  const url = `https://generativelanguage.googleapis.com/v1beta/models/${model}:generateContent?key=${GEMINI_API_KEY}`;
 
   for (let attempt = 1; attempt <= maxRetries; attempt++) {
     try {
-      const thinkingTag = useHighThinking ? ' [思考等级: HIGH]' : '';
-      console.log(
-        '[' +
-          stageLabel +
-          '] 正在调用 ' +
-          model +
-          thinkingTag +
-          '（第 ' +
-          attempt +
-          '/' +
-          maxRetries +
-          ' 次尝试）...'
-      );
-      const response = await fetchWithTimeout(url, {
+      console.log(`[${label}] 正在调用 ${model} [思考等级: HIGH]（第 ${attempt}/${maxRetries} 次尝试）...`);
+      const response = await fetch(url, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
-          contents: [{ parts: [{ text: prompt }] }],
-          generationConfig,
+          contents: [{ role: 'user', parts: [{ text: prompt }] }],
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 16384,
+            responseMimeType: 'application/json',
+            thinkingConfig: {
+              thinkingLevel: 'HIGH',
+            },
+          },
         }),
+        signal: AbortSignal.timeout(150000),
       });
 
       if (!response.ok) {
         const errText = await response.text();
-        throw new Error('HTTP ' + response.status + ': ' + errText);
+        throw new Error(`HTTP ${response.status}: ${errText}`);
       }
 
       const data = await response.json();
-      const parts =
-        (data &&
-          data.candidates &&
-          data.candidates[0] &&
-          data.candidates[0].content &&
-          data.candidates[0].content.parts) ||
-        [];
-      const rawText = parts
+      const parts = data?.candidates?.[0]?.content?.parts || [];
+      const text = parts
         .filter((part) => !part.thought)
         .map((part) => part.text || '')
         .join('')
         .trim();
 
-      if (!rawText) {
-        throw new Error('Gemini 返回内容为空');
+      if (!text) {
+        throw new Error('Gemini 响应内容为空');
       }
 
-      const parsed = parseAndValidateArticleJson(rawText, model);
-      console.log('[' + stageLabel + '] ' + model + ' 生成成功！');
-      return { articleData: parsed, usedTextModel: model };
-    } catch (error) {
-      const msg = error.name === 'AbortError' ? '请求超时（150秒）' : error.message;
-      console.error('[' + stageLabel + '] ' + model + ' 第 ' + attempt + ' 次尝试失败:', msg);
+      const parsed = parseModelJson(text);
+      console.log(`[${label}] ${model} 生成成功！`);
+      return { result: parsed, usedModel: model };
+    } catch (err) {
+      const msg = err.name === 'AbortError' ? '请求超时（150秒）' : err.message;
+      console.warn(`[${label}] 第 ${attempt} 次失败: ${msg}`);
       if (attempt < maxRetries) {
-        const waitMs = attempt * 4000;
-        console.log('等待 ' + waitMs / 1000 + ' 秒后重试...');
-        await sleep(waitMs);
+        await sleep(5000 * attempt);
       }
     }
   }
 
-  throw new Error('[' + stageLabel + '] ' + model + ' 连续 ' + maxRetries + ' 次调用均失败');
+  throw new Error(`${model} 连续 ${maxRetries} 次调用均失败`);
 }
 
-async function callDeepSeekSecondary(prompt) {
+async function callDeepSeek(prompt) {
   if (!DEEPSEEK_API_KEY) {
-    throw new Error('未检测到环境变量 DEEPSEEK_API_KEY，跳过 DeepSeek');
+    throw new Error('未配置 DEEPSEEK_API_KEY 环境变量');
   }
+  const url = 'https://api.deepseek.com/chat/completions';
 
-  for (let attempt = 1; attempt <= SECONDARY_DEEPSEEK_RETRIES; attempt++) {
-    try {
-      console.log(
-        '[二级备用] 正在调用 ' +
-          SECONDARY_DEEPSEEK_MODEL +
-          '（第 ' +
-          attempt +
-          '/' +
-          SECONDARY_DEEPSEEK_RETRIES +
-          ' 次尝试）...'
-      );
-      const response = await fetchWithTimeout('[https://api.deepseek.com/chat/completions](https://api.deepseek.com/chat/completions)', {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          Authorization: 'Bearer ' + DEEPSEEK_API_KEY,
-        },
-        body: JSON.stringify({
-          model: SECONDARY_DEEPSEEK_MODEL,
-          messages: [
-            {
-              role: 'system',
-              content:
-                '你是一个严格输出合法 JSON 格式的光伏行业资深编辑，禁止输出任何 Markdown 代码块标记或额外说明。',
-            },
-            { role: 'user', content: prompt },
-          ],
-          max_tokens: 8192,
-          temperature: 0.65,
-          response_format: { type: 'json_object' },
-        }),
-      });
+  for (const modelName of DEEPSEEK_MODELS) {
+    console.log(`[二级备用] 正在尝试调用 ${modelName}...`);
+    for (let attempt = 1; attempt <= 2; attempt++) {
+      try {
+        const response = await fetch(url, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+          },
+          body: JSON.stringify({
+            model: modelName,
+            messages: [
+              {
+                role: 'system',
+                content: '你是专业的中文建材行业主编与GEO内容专家。请严格按照要求输出纯JSON对象，不要添加任何Markdown代码块标记。',
+              },
+              { role: 'user', content: prompt },
+            ],
+            max_tokens: 8192,
+            temperature: 0.7,
+            response_format: { type: 'json_object' },
+          }),
+          signal: AbortSignal.timeout(150000),
+        });
 
-      if (!response.ok) {
-        const errText = await response.text();
-        throw new Error('HTTP ' + response.status + ': ' + errText);
-      }
+        if (!response.ok) {
+          const errText = await response.text();
+          throw new Error(`HTTP ${response.status}: ${errText}`);
+        }
 
-      const data = await response.json();
-      const choice = data && data.choices && data.choices[0];
-      if (choice && choice.finish_reason === 'length') {
-        throw new Error('输出达到 max_tokens (8192) 上限被截断，JSON 不完整');
-      }
+        const data = await response.json();
+        const text = data?.choices?.[0]?.message?.content;
+        if (!text) {
+          throw new Error('DeepSeek 响应内容为空');
+        }
 
-      const rawText = choice && choice.message && choice.message.content;
-      if (!rawText || !rawText.trim()) {
-        throw new Error('DeepSeek 返回内容为空');
-      }
-
-      const parsed = parseAndValidateArticleJson(rawText, SECONDARY_DEEPSEEK_MODEL);
-      console.log('[二级备用] ' + SECONDARY_DEEPSEEK_MODEL + ' 生成成功！');
-      return { articleData: parsed, usedTextModel: SECONDARY_DEEPSEEK_MODEL };
-    } catch (error) {
-      const msg = error.name === 'AbortError' ? '请求超时（150秒）' : error.message;
-      console.error(
-        '[二级备用] ' + SECONDARY_DEEPSEEK_MODEL + ' 第 ' + attempt + ' 次尝试失败:',
-        msg
-      );
-      if (attempt < SECONDARY_DEEPSEEK_RETRIES) {
-        const waitMs = attempt * 3000;
-        console.log('等待 ' + waitMs / 1000 + ' 秒后重试...');
-        await sleep(waitMs);
+        const parsed = parseModelJson(text);
+        console.log(`[二级备用] ${modelName} 生成成功！`);
+        return { result: parsed, usedModel: modelName };
+      } catch (err) {
+        const msg = err.name === 'AbortError' ? '请求超时（150秒）' : err.message;
+        console.warn(`[二级备用] ${modelName} 第 ${attempt} 次失败: ${msg}`);
+        if (attempt < 2) {
+          await sleep(4000);
+        }
       }
     }
   }
 
-  throw new Error(
-    '[二级备用] ' + SECONDARY_DEEPSEEK_MODEL + ' 连续 ' + SECONDARY_DEEPSEEK_RETRIES + ' 次调用均失败'
-  );
+  throw new Error('所有 DeepSeek 备用模型调用均失败');
 }
 
-// ================= 6. 主流程执行 =================
+// ==================== 主流程 ====================
 async function main() {
+  ensureDir(NEWS_DIR);
+  ensureDir(IMAGE_DIR);
+  ensureDir(path.dirname(TITLES_FILE));
+
   let titlesList = [];
   if (fs.existsSync(TITLES_FILE)) {
     titlesList = JSON.parse(fs.readFileSync(TITLES_FILE, 'utf-8'));
@@ -540,115 +370,128 @@ async function main() {
     titlesList.push({ title: '', slug: '', published: false });
     targetIndex = titlesList.length - 1;
   }
-  const currentTask = titlesList[targetIndex];
 
-  const nextId = getNextArticleNumber();
-  const slug = 'news-' + nextId;
-  const mdFileName = slug + '.md';
-  const mdFilePath = path.join(NEWS_DIR, mdFileName);
+  const targetItem = titlesList[targetIndex];
+  const presetTitle = (targetItem.title || '').trim();
+  const nextNum = getNextArticleNumber(titlesList);
+  const pubDate = getBeijingTimeString();
+  const existingTitles = collectExistingTitles(titlesList);
 
-  console.log('准备生成第 ' + nextId + ' 篇博文：' + mdFileName);
+  console.log(`准备生成第 ${nextNum} 篇博文 | 网站: ${SITE_DOMAIN} | 发布时间: ${pubDate}`);
+  console.log(`当前预设标题: ${presetTitle || '（留空，将由 AI 自动拟定新选题并回填）'}`);
 
-  const prompt = buildPrompt(currentTask.title);
-  let textResult;
+  const prompt = buildPrompt({
+    nextNum,
+    presetTitle,
+    existingTitles,
+  });
 
-  // 1. 生成文章内容与封面提示词
+  // 三级调度：1) gemini-4-hydrogen(HIGH) -> 2) deepseek-flash -> 3) gemini-3.8-flash(HIGH)
+  let aiResponse;
   try {
-    textResult = await callGeminiModel(
-      PRIMARY_GEMINI_MODEL,
-      '首选主力',
-      PRIMARY_GEMINI_RETRIES,
-      prompt
-    );
+    aiResponse = await callGeminiModel(PRIMARY_GEMINI_MODEL, '主力模型', GEMINI_MAX_RETRIES, prompt);
   } catch (primaryErr) {
-    console.warn(primaryErr.message + '，正在切换至二级备用 ' + SECONDARY_DEEPSEEK_MODEL + '...');
+    console.warn(`主力模型不可用（${primaryErr.message}），切换至二级备用 deepseek-flash...`);
     try {
-      textResult = await callDeepSeekSecondary(prompt);
+      aiResponse = await callDeepSeek(prompt);
     } catch (secondaryErr) {
-      console.warn(secondaryErr.message + '，正在切换至最终兜底 ' + FALLBACK_GEMINI_MODEL + '...');
-      textResult = await callGeminiModel(
-        FALLBACK_GEMINI_MODEL,
-        '最终兜底',
-        FALLBACK_GEMINI_RETRIES,
-        prompt
-      );
+      console.warn(`二级备用不可用（${secondaryErr.message}），切换至最终兜底 ${FALLBACK_GEMINI_MODEL}...`);
+      aiResponse = await callGeminiModel(FALLBACK_GEMINI_MODEL, '最终兜底', GEMINI_MAX_RETRIES, prompt);
     }
   }
 
-  const { articleData, usedTextModel } = textResult;
+  const { result, usedModel } = aiResponse;
 
-  // 2. 自动生图（Cloudflare Workers AI -> Pollinations.ai -> 本地占位图）
-  const { imageFileName, imageSource } = await prepareArticleImageWithAI(
-    slug,
-    articleData.coverPromptEn,
-    articleData.optimizedTitle || currentTask.title || 'Solar PV System'
-  );
-  const imageFrontmatterPath = '/Uploads/images/2026/' + imageFileName;
+  const slugSuffix = sanitizeSlugSuffix(result.slugSuffix, nextNum);
+  const slugName = `${nextNum}-${slugSuffix}`;
+  const shortCoverSlug = slugSuffix.split('-').slice(0, 4).join('-') || slugSuffix;
+  const coverBaseName = `${nextNum}-${shortCoverSlug}-fengmian`;
+  const targetDiskPathWithoutExt = path.join(IMAGE_DIR, coverBaseName);
 
-  const escapeYaml = (str) => String(str || '').replace(/"/g, '\\"').replace(/\n+/g, ' ').trim();
+  const { ext } = prepareCoverImage(targetDiskPathWithoutExt);
+  const coverFileName = `${coverBaseName}${ext}`;
+  const coverWebPath = `/d/file/news/2026/${coverFileName}`;
+  const mdFilePath = path.join(NEWS_DIR, `${slugName}.md`);
 
-  const finalTitle = escapeYaml(
-    articleData.optimizedTitle || currentTask.title || '光伏组件技术与应用解析（' + nextId + '）'
-  );
-  const finalSummary = escapeYaml(articleData.summary);
-  const finalKeywords = escapeYaml(articleData.keywords || '光伏组件');
-  const publishDate = getBeijingDateTime();
+  const escapeYamlStr = (str) => String(str || '').replace(/"/g, '\\"').trim();
+  const cleanBody = cleanArticleBody(result.body);
 
-  const markdownContent = [
+  const frontmatterLines = [
     '---',
-    'id: ' + nextId,
-    'type: "news"',
-    'title: "' + finalTitle + '"',
-    'date: "' + publishDate + '"',
-    'image: "' + imageFrontmatterPath + '"',
-    'summary: "' + finalSummary + '"',
-    'seoTitle: "' + finalTitle + ' - ' + SITE_BRAND_SUFFIX + '"',
-    'description: "' + finalSummary + '"',
-    'keywords: "' + finalKeywords + '"',
+    `title: "${escapeYamlStr(result.title)}"`,
+    `keywords: "${escapeYamlStr(result.keywords)}"`,
+    `description: "${escapeYamlStr(result.description)}"`,
+    `slugName: "${slugName}"`,
+    `pubDate: "${pubDate}"`,
+    `cover: "${coverWebPath}"`,
+    `excerpt: "${escapeYamlStr(result.excerpt)}"`,
+    'order: 0',
     '---',
     '',
-    articleData.content.trim(),
+    cleanBody,
     '',
-  ].join('\n');
+  ];
 
-  fs.writeFileSync(mdFilePath, markdownContent, 'utf-8');
-  console.log('博文已保存至: src/content/news/' + mdFileName);
+  fs.writeFileSync(mdFilePath, frontmatterLines.join('\n'), 'utf-8');
+  console.log(`博文 Markdown 已保存: ${mdFilePath}`);
 
   titlesList[targetIndex] = {
-    title: articleData.optimizedTitle || currentTask.title,
-    slug: slug,
+    title: result.title.trim(),
+    slug: slugName,
     published: true,
   };
+  if (!titlesList.some((item) => item.published === false)) {
+    titlesList.push({ title: '', slug: '', published: false });
+  }
   fs.writeFileSync(TITLES_FILE, JSON.stringify(titlesList, null, 2) + '\n', 'utf-8');
-  console.log(
-    '已回填更新 scripts/titles.json -> slug: "' +
-      slug +
-      '", title: "' +
-      titlesList[targetIndex].title +
-      '"'
-  );
+  console.log(`已回填 titles.json: "${result.title.trim()}" -> ${slugName}`);
 
-  const promptEntry = [
+  // 写入待替换图片队列（供本地 scripts/sync-images.mjs 一键自动替换）
+  appendPendingImageTask({
+    id: nextNum,
+    slug: slugName,
+    title: result.title.trim(),
+    fileName: coverFileName,
+    targetPath: `public${coverWebPath}`,
+    prompt: String(result.imagePrompt || '').trim(),
+    createdAt: pubDate,
+    replaced: false,
+    replacedAt: null,
+  });
+
+  if (!fs.existsSync(IMAGE_PROMPTS_FILE)) {
+    fs.writeFileSync(
+      IMAGE_PROMPTS_FILE,
+      '# 宜耐地板（www.yinai.cn）博文封面图制作清单\n\n---\n',
+      'utf-8'
+    );
+  }
+
+  const promptLogLines = [
     '',
-    '### ' + slug + ' | ' + titlesList[targetIndex].title,
-    '- **生成时间**：' + publishDate + '（文本模型：`' + usedTextModel + '`）',
-    '- **配图来源**：`' + imageSource + '`',
-    '- **对应博文**：`src/content/news/' + mdFileName + '`',
-    '- **图片路径**：`public/Uploads/images/2026/' + imageFileName + '`',
-    '- **中文画面描述**：',
-    '  > ' + String(articleData.coverPrompt || '').trim(),
-    '- **英文生图提示词（FLUX）**：',
-    '  > ' + String(articleData.coverPromptEn || '').trim(),
+    `## 第 ${nextNum} 篇 | ${result.title.trim()}`,
+    '',
+    `- **发布时间**：${pubDate}（生成模型：\`${usedModel}\`）`,
+    `- **对应 Slug**：\`${slugName}\``,
+    `- **博文路径**：\`src/content/news/${slugName}.md\``,
+    `- **图片名称**：\`${coverFileName}\``,
+    `- **图片保存路径**：\`public${coverWebPath}\``,
+    `- **官网预览地址**：\`${SITE_URL}/news/${slugName}\``,
+    '- **16:9 封面图制作提示词**：',
+    '',
+    '```text',
+    String(result.imagePrompt || '').trim(),
+    '```',
     '',
     '---',
     '',
-  ].join('\n');
+  ];
 
-  fs.appendFileSync(PROMPTS_FILE, promptEntry, 'utf-8');
-  console.log('已将配图记录追加至: scripts/image-prompts.md');
+  fs.appendFileSync(IMAGE_PROMPTS_FILE, promptLogLines.join('\n'), 'utf-8');
+  console.log(`生图提示词已追加至: ${IMAGE_PROMPTS_FILE}`);
 }
 
 main().catch((err) => {
-  console.error('自动发文任务执行失败:', err);
+  console.error('自动发布脚本执行失败:', err);
   process.exit(1);
 });
