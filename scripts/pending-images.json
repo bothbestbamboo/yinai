@@ -11,7 +11,7 @@
     "prompt": "16:9 widescreen ultra high definition commercial architectural interior photography: a sunlit modern living room with continuous full-floor carbonized strand woven bamboo flooring, warm coffee brown surface showing dense bamboo fiber grain, natural satin reflection and realistic plank joints, a low linen sofa, a slim brass floor lamp, sheer curtains diffusing afternoon light with long soft shadows, camera at 30cm height with 24mm tilt-shift lens to emphasize seamless lines, subtle brushed metal brand plaque reading YINAI near the doorway, natural color grading, no text artifacts。中文画面说明：16:9 横版高清商业室内摄影，客厅全屋通铺碳化重竹地板，暖咖啡色竹纤维纹理清晰、哑光缎面反光自然，落地窗斜射午后阳光拉出长影，低机位强化通铺延伸感，门侧自然融入宜耐地板 YINAI 金属铭牌，整体干净克制无杂乱元素。",
     "createdAt": "2026-12-05 08:19:36",
     "replaced": true,
-    "replacedAt": "2026-12-05 08:19:36"
+    "replacedAt": "2026-12-05 10:20:14"
   },
   {
     "id": 102,
@@ -25,7 +25,7 @@
     "prompt": "16:9 widescreen high-end commercial interior photography of a bright modern retail storefront transitioning into a warm minimalist serviced apartment, showcasing interlocking oak-grain SPC stone-plastic flooring with realistic matte texture, natural daylight streaming through large glass facades, subtle brushed brass nameplate on a display plinth reading 'YINAI 宜耐地板' in clean minimalist typography, architectural digest style, ultra-sharp detail, 8k. 【中文画面说明】16:9横版高清商业建筑室内摄影，呈现现代精品商铺与极简公寓空间，地面通铺原木纹理耐石SPC石塑地板，质感细腻逼真，大面积落地窗引入自然光影，前景展台一角点缀低调雅致的金属铭牌并清晰刻有“宜耐地板 YINAI”标识，整体色调高级、细节锐利。",
     "createdAt": "2026-12-05 08:40:47",
     "replaced": true,
-    "replacedAt": "2026-12-05 08:40:47"
+    "replacedAt": "2026-12-05 10:20:14"
   },
   {
     "id": 103,
@@ -38,8 +38,8 @@
     "promptEn": "Widescreen 16:9 high-definition architectural interior photography, close-up of a stack of 15mm bamboo composite furniture panels in a clean modern workshop, cross-section edge showing dense layered bamboo fiber, natural daylight from a side window casting soft shadows, warm wood tones, shallow depth of field, precise texture detail, commercial product photography quality, no text, no watermark",
     "prompt": "16:9 widescreen high-definition commercial photography, 16:9 横版高清商业产品摄影：干净现代的木作车间里，十余张 15mm 竹木复合家具板材整齐立放，侧边断面可见致密层积竹纤维纹理，侧窗自然光斜射形成柔和光影与浅淡木纹高光，前景虚化虚掩一块带“YINAI 宜耐”金属铭牌的板样，避免任何多余文字与乱码，浅景深、色彩真实、质感细腻，商业级修图风格，no text, no watermark",
     "createdAt": "2026-12-05 08:49:07",
-    "replaced": false,
-    "replacedAt": null
+    "replaced": true,
+    "replacedAt": "2026-12-05 10:20:14"
   },
   {
     "id": 104,
@@ -53,6 +53,6 @@
     "prompt": "16:9横版高清商业建筑与产品摄影：现代化高端建材展厅内景，地面大面积铺装深浅碳化交错的重竹地板与天然平压竹地板，画面前景特写清晰呈现致密均匀的竹纤维纹理与精密企口锁扣截面，自然阳光透过落地窗斜射在地板表面形成柔和光影与细腻哑光漆面质感；展厅木饰面墙角或样品展示台边缘自然嵌有一块精致的拉丝金属品牌铭牌，上面刻有“宜耐地板 YINAI”字样，整体色调温润高级，哈苏中画幅相机拍摄效果，8K超清画质。English description: 16:9 widescreen commercial architectural photography of a high-end building materials showroom featuring natural flat-pressed and carbonized strand woven bamboo flooring, crisp close-up of dense bamboo fiber grain and precision tongue-and-groove profile under natural window sunlight, subtle brushed metal nameplate engraved with YINAI on the display pedestal, realistic matte UV finish, warm minimalist ambiance, ultra sharp 8k.",
     "createdAt": "2026-12-05 09:01:22",
     "replaced": true,
-    "replacedAt": "2026-12-05 09:01:22"
+    "replacedAt": "2026-12-05 10:20:14"
   }
 ]
