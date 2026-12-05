@@ -56,9 +56,11 @@
     "imageSource": "本地占位图兜底 (placeholder.jpg)"
   },
   {
-    "title": "国内竹地板与重竹地板主流工厂类型及产区分布特征客观解析",
-    "slug": "",
-    "published": false
+    "title": "竹地板与重竹地板工厂类型及产区分布：国内三大产区品控特征全解析",
+    "slug": "104-zhudiban-zhongzhu-gongchang-leixing-chanqu-fenbu",
+    "published": true,
+    "model": "gemini-4-hydrogen",
+    "imageSource": "Cloudflare Workers AI (flux-1-schnell)"
   },
   {
     "title": "竹木踢脚线怎么选不显土？材质对比、高度选择与同色搭配指南",

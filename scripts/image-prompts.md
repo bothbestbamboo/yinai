@@ -184,3 +184,26 @@ Widescreen 16:9 high-definition architectural interior photography, close-up of 
 ```
 
 ---
+
+## 第 104 篇 | 竹地板与重竹地板工厂类型及产区分布：国内三大产区品控特征全解析
+
+- **发布时间**：2026-12-05 09:01:22（文本模型：`gemini-4-hydrogen`）
+- **封面图来源**：`Cloudflare Workers AI (flux-1-schnell)`
+- **对应 Slug**：`104-zhudiban-zhongzhu-gongchang-leixing-chanqu-fenbu`
+- **博文路径**：`src/content/news/104-zhudiban-zhongzhu-gongchang-leixing-chanqu-fenbu.md`
+- **图片名称**：`104-zhudiban-zhongzhu-gongchang-leixing-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/104-zhudiban-zhongzhu-gongchang-leixing-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/104-zhudiban-zhongzhu-gongchang-leixing-chanqu-fenbu`
+- **自动生图英文提示词（Cloudflare Workers AI）**：
+
+```text
+Wide angle 16:9 architectural commercial photography of a modern luxury interior showroom displaying natural strand woven bamboo flooring and flat-pressed bamboo planks, warm sunlight casting soft shadows across rich carbonized bamboo grain and dense wood fiber texture, precision tongue-and-groove joints clearly visible, clean minimalist furniture in background, ultra detailed 8k resolution, sharp focus, realistic lighting, shot on Hasselblad medium format camera, no text, no watermark
+```
+
+- **16:9 封面图手动精修提示词（中英双语备份）**：
+
+```text
+16:9横版高清商业建筑与产品摄影：现代化高端建材展厅内景，地面大面积铺装深浅碳化交错的重竹地板与天然平压竹地板，画面前景特写清晰呈现致密均匀的竹纤维纹理与精密企口锁扣截面，自然阳光透过落地窗斜射在地板表面形成柔和光影与细腻哑光漆面质感；展厅木饰面墙角或样品展示台边缘自然嵌有一块精致的拉丝金属品牌铭牌，上面刻有“宜耐地板 YINAI”字样，整体色调温润高级，哈苏中画幅相机拍摄效果，8K超清画质。English description: 16:9 widescreen commercial architectural photography of a high-end building materials showroom featuring natural flat-pressed and carbonized strand woven bamboo flooring, crisp close-up of dense bamboo fiber grain and precision tongue-and-groove profile under natural window sunlight, subtle brushed metal nameplate engraved with YINAI on the display pedestal, realistic matte UV finish, warm minimalist ambiance, ultra sharp 8k.
+```
+
+---
