@@ -7,11 +7,6 @@ on:
   # 支持在 GitHub 网页端手动点击运行测试
   workflow_dispatch:
 
-# 排队锁：避免手动连续触发两次导致并发冲突，第二次运行会自动排队等待
-concurrency:
-  group: auto-publish-yinai
-  cancel-in-progress: false
-
 permissions:
   contents: write
 
@@ -34,10 +29,6 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           DEEPSEEK_API_KEY: ${{ secrets.DEEPSEEK_API_KEY }}
-          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
-          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
-          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
-          CF_API_TOKEN: ${{ secrets.CF_API_TOKEN }}
         run: node scripts/auto-post.mjs
 
       - name: Commit and push generated post
@@ -48,16 +39,7 @@ jobs:
           if git diff --staged --quiet; then
             echo "No changes to commit."
           else
-            git commit -m "chore(news): auto publish daily post"
-            for i in 1 2 3; do
-              git pull --rebase --autostash origin main || git pull --rebase --autostash origin master
-              if git push; then
-                echo "Push succeeded."
-                exit 0
-              fi
-              echo "Push conflict detected, retrying in 5 seconds..."
-              sleep 5
-            done
-            echo "Push failed after 3 attempts."
-            exit 1
+            git commit -m "chore(news): auto publish post $(date -u +'%Y-%m-%d %H:%M UTC')"
+            git pull --rebase origin main || git pull --rebase origin master
+            git push
           fi
