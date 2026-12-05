@@ -2,3 +2,19 @@
 
 > 说明：以下图片已使用占位图自动生成对应文件名并写入博文。本地生图（16:9 比例）完成后，直接按对应文件名覆盖保存至 `public/d/file/news/2026/` 目录即可。
 
+
+## 第 105 篇 | 竹木踢脚线怎么选不显土？材质密度、极简高度与同色搭配指南
+
+- **发布时间**：2026-12-05 22:31:03（生成模型：`gemini-4-hydrogen`）
+- **对应 Slug**：`105-zhumu-tijiaoxian-caizhi-gaodu-tongse-dapei-zhinan`
+- **博文路径**：`src/content/news/105-zhumu-tijiaoxian-caizhi-gaodu-tongse-dapei-zhinan.md`
+- **图片名称**：`105-zhumu-tijiaoxian-caizhi-gaodu-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/105-zhumu-tijiaoxian-caizhi-gaodu-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/105-zhumu-tijiaoxian-caizhi-gaodu-tongse-dapei-zhinan`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 horizontal commercial interior architectural photography, eye-level low-angle close-up of a serene modern minimalist living room corner. Natural light carbonized bamboo flooring seamlessly meets a sleek 50mm-high, 12mm-thick matte ultra-thin bamboo baseboard (skirting board) with a crisp 1mm micro-chamfer edge and flawless 45-degree miter corner joint against a smooth warm off-white plaster wall. Soft afternoon sunlight streams across the floor, highlighting the fine, dense natural bamboo fibers and low-sheen matte UV finish. Clean architectural composition with zero visual clutter. Subtle, refined metallic-embossed brand mark '宜耐地板 YINAI' placed cleanly in the lower right corner. 8k photorealistic, architectural magazine aesthetic, 16:9 aspect ratio. 中文画面说明：16:9横版高清商业建筑室内摄影，低机位展示现代极简客厅墙角细节，温润的轻碳化竹地板与50mm高、12mm超薄直角哑光竹木踢脚线自然衔接，45度阳角拼接严丝合缝，午后柔和光线勾勒出细腻的竹纤维纹理与干净的墙地交界，画面右下角自然融入质感高级的“宜耐地板 YINAI”品牌标识。
+```
+
+---
