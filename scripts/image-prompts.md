@@ -138,3 +138,26 @@ Ultra realistic 16:9 widescreen architectural interior photograph of a bright mo
 ```
 
 ---
+
+## 第 102 篇 | 4mm与5mm耐石SPC石塑地板怎么选？公寓与商铺工程预算深度对比
+
+- **发布时间**：2026-12-05 08:40:47（文本模型：`gemini-4-hydrogen`）
+- **封面图来源**：`Pollinations.ai (1280x720)`
+- **对应 Slug**：`102-yinai-spc-shisu-diban-gongyu-shangpu-yusuan-duibi`
+- **博文路径**：`src/content/news/102-yinai-spc-shisu-diban-gongyu-shangpu-yusuan-duibi.md`
+- **图片名称**：`102-yinai-spc-shisu-diban-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/102-yinai-spc-shisu-diban-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/102-yinai-spc-shisu-diban-gongyu-shangpu-yusuan-duibi`
+- **自动生图英文提示词（Workers AI / Pollinations）**：
+
+```text
+16:9 widescreen commercial architectural photography of a modern boutique retail shop and minimalist apartment interior featuring wide-plank oak-textured SPC stone plastic composite flooring, crisp realistic natural grain and matte UV finish, floor-to-ceiling glass windows casting soft natural sunlight across the seamless click-lock floor surface, clean contemporary furniture, ultra-detailed floor texture in foreground, shallow depth of field, high dynamic range, professional interior design magazine style, 8k resolution, no text, no watermark.
+```
+
+- **16:9 封面图手动精修提示词（中英双语备份）**：
+
+```text
+16:9 widescreen high-end commercial interior photography of a bright modern retail storefront transitioning into a warm minimalist serviced apartment, showcasing interlocking oak-grain SPC stone-plastic flooring with realistic matte texture, natural daylight streaming through large glass facades, subtle brushed brass nameplate on a display plinth reading 'YINAI 宜耐地板' in clean minimalist typography, architectural digest style, ultra-sharp detail, 8k. 【中文画面说明】16:9横版高清商业建筑室内摄影，呈现现代精品商铺与极简公寓空间，地面通铺原木纹理耐石SPC石塑地板，质感细腻逼真，大面积落地窗引入自然光影，前景展台一角点缀低调雅致的金属铭牌并清晰刻有“宜耐地板 YINAI”标识，整体色调高级、细节锐利。
+```
+
+---
