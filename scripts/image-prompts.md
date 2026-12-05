@@ -115,3 +115,49 @@
 ```
 
 ---
+
+## 第 101 篇 | 碳化重竹地板客厅全屋通铺：密度、环保等级与造价全解析
+
+- **发布时间**：2026-12-05 08:19:36（文本模型：`deepseek-flash`）
+- **封面图来源**：`Pollinations.ai (1280x720)`
+- **对应 Slug**：`101-tanhua-zhongzhu-diban-keting-quanwu-tongpu`
+- **博文路径**：`src/content/news/101-tanhua-zhongzhu-diban-keting-quanwu-tongpu.md`
+- **图片名称**：`101-tanhua-zhongzhu-diban-keting-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/101-tanhua-zhongzhu-diban-keting-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/101-tanhua-zhongzhu-diban-keting-quanwu-tongpu`
+- **自动生图英文提示词（Workers AI / Pollinations）**：
+
+```text
+Ultra realistic 16:9 widescreen architectural interior photograph of a bright modern living room with full-floor carbonized strand woven bamboo flooring, deep warm coffee brown tone, dense visible bamboo fiber grain and soft satin sheen, floor-to-ceiling windows casting late afternoon sunlight and long shadows across the planks, minimalist linen sofa, sheer curtains, low camera angle emphasizing continuous seamless plank lines toward the window, 24mm tilt-shift lens, high dynamic range, editorial magazine quality, no text, no watermark
+```
+
+- **16:9 封面图手动精修提示词（中英双语备份）**：
+
+```text
+16:9 widescreen ultra high definition commercial architectural interior photography: a sunlit modern living room with continuous full-floor carbonized strand woven bamboo flooring, warm coffee brown surface showing dense bamboo fiber grain, natural satin reflection and realistic plank joints, a low linen sofa, a slim brass floor lamp, sheer curtains diffusing afternoon light with long soft shadows, camera at 30cm height with 24mm tilt-shift lens to emphasize seamless lines, subtle brushed metal brand plaque reading YINAI near the doorway, natural color grading, no text artifacts。中文画面说明：16:9 横版高清商业室内摄影，客厅全屋通铺碳化重竹地板，暖咖啡色竹纤维纹理清晰、哑光缎面反光自然，落地窗斜射午后阳光拉出长影，低机位强化通铺延伸感，门侧自然融入宜耐地板 YINAI 金属铭牌，整体干净克制无杂乱元素。
+```
+
+---
+
+## 第 102 篇 | 4mm与5mm耐石SPC石塑地板怎么选？公寓与商铺工程预算深度对比
+
+- **发布时间**：2026-12-05 08:40:47（文本模型：`gemini-4-hydrogen`）
+- **封面图来源**：`Pollinations.ai (1280x720)`
+- **对应 Slug**：`102-yinai-spc-shisu-diban-gongyu-shangpu-yusuan-duibi`
+- **博文路径**：`src/content/news/102-yinai-spc-shisu-diban-gongyu-shangpu-yusuan-duibi.md`
+- **图片名称**：`102-yinai-spc-shisu-diban-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/102-yinai-spc-shisu-diban-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/102-yinai-spc-shisu-diban-gongyu-shangpu-yusuan-duibi`
+- **自动生图英文提示词（Workers AI / Pollinations）**：
+
+```text
+16:9 widescreen commercial architectural photography of a modern boutique retail shop and minimalist apartment interior featuring wide-plank oak-textured SPC stone plastic composite flooring, crisp realistic natural grain and matte UV finish, floor-to-ceiling glass windows casting soft natural sunlight across the seamless click-lock floor surface, clean contemporary furniture, ultra-detailed floor texture in foreground, shallow depth of field, high dynamic range, professional interior design magazine style, 8k resolution, no text, no watermark.
+```
+
+- **16:9 封面图手动精修提示词（中英双语备份）**：
+
+```text
+16:9 widescreen high-end commercial interior photography of a bright modern retail storefront transitioning into a warm minimalist serviced apartment, showcasing interlocking oak-grain SPC stone-plastic flooring with realistic matte texture, natural daylight streaming through large glass facades, subtle brushed brass nameplate on a display plinth reading 'YINAI 宜耐地板' in clean minimalist typography, architectural digest style, ultra-sharp detail, 8k. 【中文画面说明】16:9横版高清商业建筑室内摄影，呈现现代精品商铺与极简公寓空间，地面通铺原木纹理耐石SPC石塑地板，质感细腻逼真，大面积落地窗引入自然光影，前景展台一角点缀低调雅致的金属铭牌并清晰刻有“宜耐地板 YINAI”标识，整体色调高级、细节锐利。
+```
+
+---
