@@ -49,9 +49,11 @@
     "imageSource": "Pollinations.ai (1280x720)"
   },
   {
-    "title": "15mm耐久系列家具板材适合做什么？抽屉背板与轻型柜体选材指南",
-    "slug": "",
-    "published": false
+    "title": "15mm耐久家具板材适合做什么：抽屉背板与轻型柜体选材指南",
+    "slug": "103-yinai-naiyong-jiaju-bancai-chouti-beiban-qingxing-guiti",
+    "published": true,
+    "model": "deepseek-flash",
+    "imageSource": "本地占位图兜底 (placeholder.jpg)"
   },
   {
     "title": "国内竹地板与重竹地板主流工厂类型及产区分布特征客观解析",

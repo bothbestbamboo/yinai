@@ -161,3 +161,26 @@ Ultra realistic 16:9 widescreen architectural interior photograph of a bright mo
 ```
 
 ---
+
+## 第 103 篇 | 15mm耐久家具板材适合做什么：抽屉背板与轻型柜体选材指南
+
+- **发布时间**：2026-12-05 08:49:07（文本模型：`deepseek-flash`）
+- **封面图来源**：`本地占位图兜底 (placeholder.jpg)`
+- **对应 Slug**：`103-yinai-naiyong-jiaju-bancai-chouti-beiban-qingxing-guiti`
+- **博文路径**：`src/content/news/103-yinai-naiyong-jiaju-bancai-chouti-beiban-qingxing-guiti.md`
+- **图片名称**：`103-yinai-naiyong-jiaju-bancai-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/103-yinai-naiyong-jiaju-bancai-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/103-yinai-naiyong-jiaju-bancai-chouti-beiban-qingxing-guiti`
+- **自动生图英文提示词（Cloudflare Workers AI）**：
+
+```text
+Widescreen 16:9 high-definition architectural interior photography, close-up of a stack of 15mm bamboo composite furniture panels in a clean modern workshop, cross-section edge showing dense layered bamboo fiber, natural daylight from a side window casting soft shadows, warm wood tones, shallow depth of field, precise texture detail, commercial product photography quality, no text, no watermark
+```
+
+- **16:9 封面图手动精修提示词（中英双语备份）**：
+
+```text
+16:9 widescreen high-definition commercial photography, 16:9 横版高清商业产品摄影：干净现代的木作车间里，十余张 15mm 竹木复合家具板材整齐立放，侧边断面可见致密层积竹纤维纹理，侧窗自然光斜射形成柔和光影与浅淡木纹高光，前景虚化虚掩一块带“YINAI 宜耐”金属铭牌的板样，避免任何多余文字与乱码，浅景深、色彩真实、质感细腻，商业级修图风格，no text, no watermark
+```
+
+---
