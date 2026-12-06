@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+import remarkGfm from 'remark-gfm';
 
 function lazyLoadContentImages() {
   return {
@@ -43,5 +44,9 @@ export default defineConfig({
     format: 'preserve',
   },
   trailingSlash: 'ignore',
+  markdown: {
+    gfm: false,
+    remarkPlugins: [[remarkGfm, { singleTilde: false }]],
+  },
   integrations: [lazyLoadContentImages()],
 });
