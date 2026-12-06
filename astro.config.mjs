@@ -2,6 +2,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { defineConfig } from 'astro/config';
+import { unified } from '@astrojs/markdown-remark';
 import remarkGfm from 'remark-gfm';
 
 function lazyLoadContentImages() {
@@ -45,8 +46,10 @@ export default defineConfig({
   },
   trailingSlash: 'ignore',
   markdown: {
-    gfm: false,
-    remarkPlugins: [[remarkGfm, { singleTilde: false }]],
+    processor: unified({
+      gfm: false,
+      remarkPlugins: [[remarkGfm, { singleTilde: false }]],
+    }),
   },
   integrations: [lazyLoadContentImages()],
 });
