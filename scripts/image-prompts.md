@@ -18,3 +18,19 @@
 ```
 
 ---
+
+## 第 106 篇 | 本色普竹地板适合儿童房吗？有娃家庭避雷清单与环保参数实测
+
+- **发布时间**：2026-12-06 22:32:30（生成模型：`deepseek-flash`）
+- **对应 Slug**：`106-yinai-bense-puzhu-diban-ertongfang-huanbao`
+- **博文路径**：`src/content/news/106-yinai-bense-puzhu-diban-ertongfang-huanbao.md`
+- **图片名称**：`106-yinai-bense-puzhu-diban-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/106-yinai-bense-puzhu-diban-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/106-yinai-bense-puzhu-diban-ertongfang-huanbao`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 horizontal commercial product photography, bright modern children's room corner with light natural bamboo flooring in warm honey-yellow tone, soft morning sunlight streaming through sheer curtains, a few wooden toys and a small cotton rug on the floor, close-up foreground showing the bamboo grain texture and precise tongue-and-groove joint, clean minimal styling, shallow depth of field, high-end interior magazine look, natural color grading, no people; subtle brand logo '宜耐地板 YINAI' elegantly placed at bottom right of the frame, 16:9 aspect ratio, ultra sharp, 8K. 中文画面说明：16:9横版高清商业摄影，现代原木风儿童房一角，浅蜜色本色竹地板铺满画面，晨光透过纱帘形成柔和光带，前景特写竹纹与锁扣接缝质感，配少量木质玩具与棉麻地毯，画面高级干净，右下角自然融入“宜耐地板 YINAI”品牌标识。
+```
+
+---
