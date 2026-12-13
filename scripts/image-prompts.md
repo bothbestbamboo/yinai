@@ -38,3 +38,19 @@
 ```
 
 ---
+
+## 第 113 篇 | 地板防潮静音地垫怎么选？PE膜、IXPE与软木垫全场景对比测评
+
+- **发布时间**：2026-12-14 00:50:06（生成模型：`gemini-web-account`）
+- **对应 Slug**：`113-diban-fangchao-jingyin-didian-pe-ixpe-ruanmu`
+- **博文路径**：`src/content/news/113-diban-fangchao-jingyin-didian-pe-ixpe-ruanmu.md`
+- **图片名称**：`113-diban-fangchao-jingyin-didian-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/113-diban-fangchao-jingyin-didian-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/113-diban-fangchao-jingyin-didian-pe-ixpe-ruanmu`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 wide commercial architectural product photography, clean studio cutaway display of three flooring underlayment layers neatly arranged beside natural bamboo wood flooring planks on a smooth light grey concrete subfloor: transparent thickened PE moisture barrier film, dark grey closed-cell IXPE acoustic foam with silver aluminum foil backing, and warm textured natural cork underlayment roll. Subtle embossed YINAI brand logo on the sample display corner, crisp architectural lighting, ultra-sharp macro texture detail of honeycomb micro-cells and wood grain, minimalist modern home renovation aesthetic, photorealistic 8k, no cluttered text. 中文画面说明：16:9横版商业建筑建材摄影，极简专业影棚俯拍与剖面展示。浅灰色水泥找平层上依次清晰铺展三类地板防潮静音地垫样品——加厚透明PE防潮膜、带银色铝箔背层的深灰IXPE静音垫、细腻颗粒质感的天然软木地垫卷材，一侧衔接拼接完成的高端原木色竹地板样板；展示区角落带有细腻压纹质感的“YINAI 宜耐地板”品牌标识，光线通透柔和，清晰呈现闭孔泡孔结构、蜂窝气囊与防潮层细节，凸显专业家装测评质感。
+```
+
+---
