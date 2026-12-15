@@ -196,90 +196,9 @@ function readClipboardText() {
   }
 }
 
-async function requestGeminiWeb(prompt, requiredMarker = '"body"') {
-  const endpoint = await ensureDedicatedChrome();
-  const browser = await chromium.connectOverCDP(endpoint);
-  let page = null;
-
-  try {
-    const context = browser.contexts()[0];
-    page = await context.newPage();
-    await page.goto(GEMINI_URL, { waitUntil: 'domcontentloaded', timeout: 60000 });
-    await page.waitForTimeout(5000);
-
-    if (page.url().includes('accounts.google.com')) {
-      console.log('请在独立 Chrome 窗口中完成 Google 登录（最多等待 180 秒）...');
-      await page.waitForURL((url) => !url.toString().includes('accounts.google.com'), { timeout: 180000 });
-      await page.waitForTimeout(4000);
-    }
-
-    const selectors = ['div[contenteditable="true"]', '[role="textbox"]', 'rich-textarea div[contenteditable="true"]', 'textarea'];
-    let inputBox = null;
-    for (let round = 0; round < 8 && !inputBox; round++) {
-      for (const sel of selectors) {
-        const loc = page.locator(sel).last();
-        if ((await loc.count()) > 0 && (await loc.isVisible().catch(() => false))) {
-          inputBox = loc;
-          break;
-        }
-      }
-      if (!inputBox) await page.waitForTimeout(2000);
-    }
-    if (!inputBox) throw new Error('未找到网页版 Gemini 输入框。');
-
-    await inputBox.click();
-    await inputBox.fill(prompt).catch(async () => {
-      await page.keyboard.insertText(prompt);
-    });
-    await page.waitForTimeout(600);
-
-    const sendBtn = page.locator('button[aria-label*="Send"], button[aria-label*="发送"], button[aria-label*="Submit"]').last();
-    if ((await sendBtn.count()) > 0 && (await sendBtn.isEnabled().catch(() => false))) {
-      await sendBtn.click();
-    } else {
-      await page.keyboard.press('Enter');
-    }
-
-    console.log('[网页版 Gemini] 提示词已发送，等待生成（约 30~120 秒）...');
-    await page.waitForTimeout(15000);
-
-    const startTime = Date.now();
-    let lastCodeText = '';
-    let stableRounds = 0;
-
-    while (Date.now() - startTime < 240000) {
-      await page.waitForTimeout(3000);
-      let currentCodeText = '';
-      const codeCount = await page.locator('pre code, code').count();
-      if (codeCount > 0) {
-        currentCodeText = (await page.locator('pre code, code').nth(codeCount - 1).innerText().catch(() => '')).trim();
-      }
-      if (!currentCodeText) {
-        const bodyText = (await page.locator('body').innerText().catch(() => '')).trim();
-        if (bodyText.includes(requiredMarker)) currentCodeText = bodyText;
-      }
-      if (currentCodeText.length > 300 && currentCodeText === lastCodeText) {
-        stableRounds += 1;
-        if (stableRounds >= 3) break;
-      } else {
-        lastCodeText = currentCodeText;
-        stableRounds = 0;
-      }
-    }
-
-    const copyBtn = page.locator('button[aria-label*="Copy"], button[aria-label*="复制"]').last();
-    if ((await copyBtn.count()) > 0 && (await copyBtn.isVisible().catch(() => false))) {
-      await copyBtn.click().catch(() => {});
-      await page.waitForTimeout(500);
-      const clipText = readClipboardText();
-      if (clipText && clipText.includes(requiredMarker)) return clipText;
-    }
-    if (lastCodeText && lastCodeText.includes(requiredMarker)) return lastCodeText;
-    throw new Error('未能从网页版 Gemini 提取到有效 JSON。');
-  } finally {
-    if (page) await page.close().catch(() => {});
-    await browser.close().catch(() => {});
-  }
+async function requestGeminiWeb(prompt, requiredMarker = '"content"') {
+  const { requestGeminiWeb: sharedRequest } = await import('file:///D:/gemini-auto-polish/gemini-web-client.mjs');
+  return await sharedRequest(prompt, requiredMarker, process.cwd());
 }
 
 function extractJsonObject(rawText) {
