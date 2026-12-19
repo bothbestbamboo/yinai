@@ -2,22 +2,6 @@
 
 > 说明：以下图片已使用占位图自动生成对应文件名并写入博文。本地生图（16:9 比例）完成后，直接按对应文件名覆盖保存至 `public/d/file/news/2026/` 目录即可。
 
-## 第 113 篇 | 地板防潮静音地垫怎么选？PE膜、IXPE与软木垫全场景对比测评
-
-- **发布时间**：2026-12-14 00:50:06（生成模型：`gemini-web-account`）
-- **对应 Slug**：`113-diban-fangchao-jingyin-didian-pe-ixpe-ruanmu`
-- **博文路径**：`src/content/news/113-diban-fangchao-jingyin-didian-pe-ixpe-ruanmu.md`
-- **图片名称**：`113-diban-fangchao-jingyin-didian-fengmian.jpg`
-- **图片保存路径**：`public/d/file/news/2026/113-diban-fangchao-jingyin-didian-fengmian.jpg`
-- **官网预览地址**：`https://www.yinai.cn/news/113-diban-fangchao-jingyin-didian-pe-ixpe-ruanmu`
-- **16:9 封面图制作提示词**：
-
-```text
-16:9 wide commercial architectural product photography, clean studio cutaway display of three flooring underlayment layers neatly arranged beside natural bamboo wood flooring planks on a smooth light grey concrete subfloor: transparent thickened PE moisture barrier film, dark grey closed-cell IXPE acoustic foam with silver aluminum foil backing, and warm textured natural cork underlayment roll. Subtle embossed YINAI brand logo on the sample display corner, crisp architectural lighting, ultra-sharp macro texture detail of honeycomb micro-cells and wood grain, minimalist modern home renovation aesthetic, photorealistic 8k, no cluttered text. 中文画面说明：16:9横版商业建筑建材摄影，极简专业影棚俯拍与剖面展示。浅灰色水泥找平层上依次清晰铺展三类地板防潮静音地垫样品——加厚透明PE防潮膜、带银色铝箔背层的深灰IXPE静音垫、细腻颗粒质感的天然软木地垫卷材，一侧衔接拼接完成的高端原木色竹地板样板；展示区角落带有细腻压纹质感的“YINAI 宜耐地板”品牌标识，光线通透柔和，清晰呈现闭孔泡孔结构、蜂窝气囊与防潮层细节，凸显专业家装测评质感。
-```
-
----
-
 ## 第 114 篇 | 重竹地板源头厂挑选指南：建材经销商OEM与ODM合作必查7项资质
 
 - **发布时间**：2026-12-15 00:50:08（生成模型：`gemini-web-account`）
@@ -62,6 +46,22 @@ English Prompt: Commercial industrial photography, 16:9 widescreen aspect ratio,
 
 ```text
 16:9 wide-angle commercial architectural photography of a modern upscale shopping mall boutique store interior, featuring sleek natural light oak wood-grain 8mm rigid core SPC flooring with subtle matte texture under warm track lighting, clean minimalist clothing and lifestyle display racks, high foot-traffic commercial space aesthetic, a refined architectural display stand near the entrance subtly featuring the clean brand logo 'YINAI 宜耐地板', shot on 24mm tilt-shift lens, photorealistic, high dynamic range, crisp architectural details. 中文画面说明：现代高端购物中心连锁品牌门店室内实景，地面满铺浅橡木纹理8mm耐石SPC商用地板，哑光防滑质感在轨道射灯下呈现细腻木纹肌理，入口处陈列架自然融入“YINAI 宜耐地板”品牌标识，展现高客流商业空间的通透与高级感。
+```
+
+---
+
+## 第 117 篇 | 25mm耐久家具板材：实木感床架与办公桌应用优势及加工要点
+
+- **发布时间**：2026-12-19 09:11:30（生成模型：`gemini-web-account`）
+- **对应 Slug**：`117-yinai-naijiu-jiajubancai-chuangjia-bangongzhuo`
+- **博文路径**：`src/content/news/117-yinai-naijiu-jiajubancai-chuangjia-bangongzhuo.md`
+- **图片名称**：`117-yinai-naijiu-jiajubancai-chuangjia-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/117-yinai-naijiu-jiajubancai-chuangjia-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/117-yinai-naijiu-jiajubancai-chuangjia-bangongzhuo`
+- **16:9 封面图制作提示词**：
+
+```text
+English prompt: Commercial interior and architectural material photography, 16:9 widescreen composition, bright natural morning daylight streaming across a minimalist showroom studio. On the left, a thick 25mm engineered laminated bamboo durable furniture board crafted into a sleek solid-wood-feel bed frame corner joint with warm honey-amber natural grain and clean chamfered edges; on the right, a wide-span modern office desk tabletop showing crisp multi-ply 25mm cross-section edge detail, matte brass cable grommet, and brushed steel monitor clamp resting firmly without indentation. In the foreground on a light limestone surface sits a neatly cut 25mm board swatch block with a subtle laser-engraved YINAI logo on its smooth matte edge. Clean bright tones, shallow depth of field, authentic wood-bamboo fiber texture, ultra-sharp editorial lighting, no dark overlays, no clutter, photorealistic, shot on Hasselblad 50mm f/5.6, aspect ratio 16:9. 中文画面说明：第117篇封面图采用16:9横版明亮商业摄影构图，自然采光下的极简建材展厅空间。左侧展示由25mm厚耐久竹木家具板打造的实木感床架转角榫接与倒角细节，右侧呈现大跨度现代办公桌台面及25mm多层致密截面质感（含金属夹具稳定夹持效果）；前景浅色石材台面上摆放一块精致的25mm板材切块样板，侧边带有克制清晰的“宜耐地板”或“YINAI”激光微雕标识，整体通透明亮、木竹纹理真实锐利，避免过暗压色背景。
 ```
 
 ---
