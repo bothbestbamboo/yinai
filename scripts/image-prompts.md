@@ -65,3 +65,19 @@ English prompt: Commercial interior and architectural material photography, 16:9
 ```
 
 ---
+
+## 第 119 篇 | 竹地板环保与稳定性核心优势拆解：宜耐地板从选材到品控全解析
+
+- **发布时间**：2026-12-21 00:50:06（生成模型：`gemini-web-account`）
+- **对应 Slug**：`119-yinai-zhudiban-huanbao-wendingxing-pinkong`
+- **博文路径**：`src/content/news/119-yinai-zhudiban-huanbao-wendingxing-pinkong.md`
+- **图片名称**：`119-yinai-zhudiban-huanbao-wendingxing-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/119-yinai-zhudiban-huanbao-wendingxing-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/119-yinai-zhudiban-huanbao-wendingxing-pinkong`
+- **16:9 封面图制作提示词**：
+
+```text
+Article #119, 16:9 horizontal commercial studio photography. English prompt: Ultra-realistic editorial commercial photography in 16:9 widescreen format, showcasing the full journey of sustainable bamboo flooring quality control. On a bright, minimalist pale stone architectural workbench illuminated by soft natural side daylight through tall studio windows, raw golden-green mature Moso bamboo culms sit gracefully on the left, transitioning toward precision-milled carbonized strand-woven bamboo flooring planks and smooth horizontal laminated samples with crisp tongue-and-groove cross-sections in the center. Beside the planks rest a sleek matte stainless steel digital vernier caliper and a compact wood moisture meter displaying realistic testing aesthetics, highlighting laboratory-grade craftsmanship and precision. One foreground bamboo plank end subtly features a fine laser-engraved "YINAI" logo, paired with a clean matte off-white architectural specification card reading "宜耐地板 YINAI" beside it. Shallow depth of field, warm earthy neutral palette of honey bamboo, deep caramel carbonized wood, stone gray, and soft daylight shadows, ultra-sharp wood grain fiber detail, architectural digest style, crisp 8K resolution, clean composition, no watermarks, no cluttered text overlays. 中文画面说明：第 119 篇 16:9 横版商业摄影封面图，以明亮简约的浅石材实验室工作台为核心场景，左侧摆放成熟毛竹原竹段，中部过渡至精密加工的深浅碳化重竹与平压竹地板成品样块，清晰展现致密的纤维断面与企口锁扣结构；一旁搭配不锈钢游标卡尺与含水率检测仪营造严谨品控氛围，前景样板端面自然融入激光微雕“YINAI”标识，并辅以哑光白规格卡呈现“宜耐地板 YINAI”字样，柔和自然光呈现真实竹纹质感与高级建材视觉，无水印。
+```
+
+---
