@@ -65,3 +65,19 @@ Article #119, 16:9 horizontal commercial studio photography. English prompt: Ult
 ```
 
 ---
+
+## 第 120 篇 | 家装地板胶环保无异味怎么选？胶粘铺装专用胶选型与验收指南
+
+- **发布时间**：2026-12-22 00:50:07（生成模型：`gemini-web-account`）
+- **对应 Slug**：`120-yinai-jiazhuang-dibanjiao-xuanxing-yanshou`
+- **博文路径**：`src/content/news/120-yinai-jiazhuang-dibanjiao-xuanxing-yanshou.md`
+- **图片名称**：`120-yinai-jiazhuang-dibanjiao-xuanxing-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/120-yinai-jiazhuang-dibanjiao-xuanxing-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/120-yinai-jiazhuang-dibanjiao-xuanxing-yanshou`
+- **16:9 封面图制作提示词**：
+
+```text
+#120 16:9横版商业摄影封面图提示词｜English Prompt: Editorial commercial interior photography, 16:9 wide shot, bright modern sunlit minimalist living room mid-installation, foreground showing a close-up of warm carbonized strand-woven bamboo flooring planks being precisely laid over a clean flat concrete subfloor using a notched stainless steel trowel spreading smooth pale beige odorless MS polymer flooring adhesive with crisp combed ridges, a clean matte white cylindrical adhesive bucket placed neatly beside the planks featuring subtle minimalist typography 'YINAI 宜耐地板' branding in deep forest green and charcoal gray, authentic bamboo wood grain textures, soft leafy indoor plant blurred in background conveying eco-friendliness and fresh air, gentle morning sunlight from floor-to-ceiling windows, realistic soft shadows, shallow depth of field, ultra-detailed architectural photography style, 35mm lens, clean balanced composition, no cluttered text overlays, no watermarks. ｜ 中文画面说明：第120篇16:9横版商业摄影视觉图。明亮通透的现代简约阳光客厅胶粘铺装实景，前景聚焦温润碳化重竹地板与平整干爽水泥基层，不锈钢齿形刮板正将浅米色低气味MS改性硅烷地板胶均匀梳刮出整齐齿纹；一侧整齐摆放哑光白桶装专用地板胶，桶身自然融入深墨绿与炭灰色极简“YINAI 宜耐地板”标识，虚化背景点缀绿植与大面积落地窗晨光，传递无溶剂环保、施工洁净、无刺鼻异味的家居安心质感。
+```
+
+---
