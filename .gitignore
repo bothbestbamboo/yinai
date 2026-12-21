@@ -22,3 +22,6 @@ pnpm-debug.log*
 
 # jetbrains setting folder
 .idea/
+scripts/titles.bak.json
+scripts/titles-preview.json
+scripts/auto-titles.log
