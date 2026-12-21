@@ -2,22 +2,6 @@
 
 > 说明：以下图片已使用占位图自动生成对应文件名并写入博文。本地生图（16:9 比例）完成后，直接按对应文件名覆盖保存至 `public/d/file/news/2026/` 目录即可。
 
-## 第 115 篇 | 地暖房重竹地板实测表现：高温抗变形与耐磨环保全维度解析
-
-- **发布时间**：2026-12-16 00:50:06（生成模型：`gemini-web-account`）
-- **对应 Slug**：`115-dinuan-zhongzhu-diban-shice-xingneng`
-- **博文路径**：`src/content/news/115-dinuan-zhongzhu-diban-shice-xingneng.md`
-- **图片名称**：`115-dinuan-zhongzhu-diban-shice-fengmian.jpg`
-- **图片保存路径**：`public/d/file/news/2026/115-dinuan-zhongzhu-diban-shice-fengmian.jpg`
-- **官网预览地址**：`https://www.yinai.cn/news/115-dinuan-zhongzhu-diban-shice-xingneng`
-- **16:9 封面图制作提示词**：
-
-```text
-16:9 horizontal commercial interior photography of a modern bright living room with exposed radiant floor heating cross-section diagram in the corner showing heat waves rising evenly through dark carbonized strand woven bamboo flooring planks, high-density wood grain texture, a subtle minimalist metal nameplate reading 'YINAI 宜耐地板' on the baseboard, warm natural sunlight, architectural digest style, photorealistic, 8k resolution. 中文画面说明：现代简约阳光客厅的16:9横版商业空间摄影，地面铺设深炭化纹理重竹地板，画面左下角融合地暖管线与均匀向上传导的暖流剖面示意图，踢脚线处点缀简约金属铭牌标识“YINAI 宜耐地板”，展现温润质感与地暖适用性。
-```
-
----
-
 ## 第 116 篇 | 商场与连锁门店地板选型：8mm耐石SPC商用耐磨转数与B1级防火指南
 
 - **发布时间**：2026-12-17 00:50:07（生成模型：`gemini-web-account`）
