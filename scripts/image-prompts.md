@@ -2,22 +2,6 @@
 
 > 说明：以下图片已使用占位图自动生成对应文件名并写入博文。本地生图（16:9 比例）完成后，直接按对应文件名覆盖保存至 `public/d/file/news/2026/` 目录即可。
 
-## 第 116 篇 | 商场与连锁门店地板选型：8mm耐石SPC商用耐磨转数与B1级防火指南
-
-- **发布时间**：2026-12-17 00:50:07（生成模型：`gemini-web-account`）
-- **对应 Slug**：`116-shangchang-liansuo-mendian-naishi-spc-diban-xuanxing`
-- **博文路径**：`src/content/news/116-shangchang-liansuo-mendian-naishi-spc-diban-xuanxing.md`
-- **图片名称**：`116-shangchang-liansuo-mendian-naishi-fengmian.jpg`
-- **图片保存路径**：`public/d/file/news/2026/116-shangchang-liansuo-mendian-naishi-fengmian.jpg`
-- **官网预览地址**：`https://www.yinai.cn/news/116-shangchang-liansuo-mendian-naishi-spc-diban-xuanxing`
-- **16:9 封面图制作提示词**：
-
-```text
-16:9 wide-angle commercial architectural photography of a modern upscale shopping mall boutique store interior, featuring sleek natural light oak wood-grain 8mm rigid core SPC flooring with subtle matte texture under warm track lighting, clean minimalist clothing and lifestyle display racks, high foot-traffic commercial space aesthetic, a refined architectural display stand near the entrance subtly featuring the clean brand logo 'YINAI 宜耐地板', shot on 24mm tilt-shift lens, photorealistic, high dynamic range, crisp architectural details. 中文画面说明：现代高端购物中心连锁品牌门店室内实景，地面满铺浅橡木纹理8mm耐石SPC商用地板，哑光防滑质感在轨道射灯下呈现细腻木纹肌理，入口处陈列架自然融入“YINAI 宜耐地板”品牌标识，展现高客流商业空间的通透与高级感。
-```
-
----
-
 ## 第 117 篇 | 25mm耐久家具板材：实木感床架与办公桌应用优势及加工要点
 
 - **发布时间**：2026-12-19 09:11:30（生成模型：`gemini-web-account`）
