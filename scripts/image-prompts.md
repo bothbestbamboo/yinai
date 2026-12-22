@@ -65,3 +65,19 @@ Article #119, 16:9 horizontal commercial studio photography. English prompt: Ult
 ```
 
 ---
+
+## 第 121 篇 | 耐石SPC防滑防潮指标核查：医院与养老院地面采购避坑指南
+
+- **发布时间**：2026-12-23 00:50:06（生成模型：`gemini-web-account`）
+- **对应 Slug**：`121-yinai-spc-yiyuan-yanglaoyuan-fanghua-fangchao`
+- **博文路径**：`src/content/news/121-yinai-spc-yiyuan-yanglaoyuan-fanghua-fangchao.md`
+- **图片名称**：`121-yinai-spc-yiyuan-yanglaoyuan-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/121-yinai-spc-yiyuan-yanglaoyuan-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/121-yinai-spc-yiyuan-yanglaoyuan-fanghua-fangchao`
+- **16:9 封面图制作提示词**：
+
+```text
+16:9 horizontal commercial architectural photography, sunlit modern hospital and senior living corridor paved with light warm oak matte micro-embossed SPC stone-plastic flooring, subtle water droplets on a clean floor corner demonstrating anti-slip matte texture without glare, sleek brushed stainless handrail along the wall, a nurse gently pushing a quiet wheelchair softly out of focus in the midground, a minimalist brushed metal sample display plaque near the foreground edge subtly featuring the clean typography 'YINAI 宜耐地板', calm neutral sage and ivory walls, crisp natural daylight, ultra-sharp architectural lens, realistic commercial interior catalog photography, clean composition, no clutter, no extra floating text --ar 16:9 | 中文画面说明：16:9横版商业空间摄影。阳光充沛的现代医院与高端养老院走廊，地面通铺暖浅橡木色哑光微压纹耐石SPC地板，前景一角呈现细微水珠以凸显哑光防滑质感且不反光；墙面配置拉丝不锈钢无障碍扶手，中景虚化呈现护理人员轻推轮椅通过的安静场景；前景边角自然摆放极简金属色材质铭牌，标识“YINAI 宜耐地板”。整体色调柔和洁净，写实商业图录质感，画面克制清爽。
+```
+
+---
