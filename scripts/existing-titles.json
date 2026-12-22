@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-21T12:22:38.002Z",
+  "updatedAt": "2026-12-22T05:00:44.358Z",
   "stats": {
     "totalRecords": 150,
     "uniqueTitlesForDedup": 150,
-    "unpublishedInQueue": 40,
+    "unpublishedInQueue": 39,
     "lowWatermark": 15,
     "needReplenish": false,
-    "nextArticleNumber": 120
+    "nextArticleNumber": 121
   },
   "entries": [
     {
@@ -126,6 +126,12 @@
     {
       "slug": "119-yinai-zhudiban-huanbao-wendingxing-pinkong",
       "finalTitle": "竹地板环保与稳定性核心优势拆解：宜耐地板从选材到品控全解析",
+      "plannedTitle": "",
+      "published": true
+    },
+    {
+      "slug": "120-yinai-jiazhuang-dibanjiao-xuanxing-yanshou",
+      "finalTitle": "家装地板胶环保无异味怎么选？胶粘铺装专用胶选型与验收指南",
       "plannedTitle": "",
       "published": true
     },
@@ -671,12 +677,6 @@
     },
     {
       "slug": "",
-      "finalTitle": "家装地板胶怎么选才环保无异味？胶粘铺装专用胶选型与验收指南",
-      "plannedTitle": "",
-      "published": false
-    },
-    {
-      "slug": "",
       "finalTitle": "医院与养老院地面采购避坑：耐石SPC防滑防潮指标核查清单",
       "plannedTitle": "",
       "published": false
@@ -931,6 +931,7 @@
     "25mm耐久家具板材：实木感床架与办公桌应用优势及加工要点",
     "平压普竹地板打造原木风：预算有限省一半钱的实用选型指南",
     "竹地板环保与稳定性核心优势拆解：宜耐地板从选材到品控全解析",
+    "家装地板胶环保无异味怎么选？胶粘铺装专用胶选型与验收指南",
     "我国竹产业化进程明显加快 60%以上竹地板销往国外",
     "户外重竹地板的保养技巧",
     "竹家具板材有何优势",
@@ -1021,7 +1022,6 @@
     "以竹代木低碳竹地板助推绿色建筑升级：宜耐地板工艺与工程选型指南",
     "竹木地板好打理又耐脏吗？懒人装修选型参数表与清洁实测指南",
     "户外重竹地板防开裂防腐全解析：宜耐室外铺装工艺与选型指南",
-    "家装地板胶怎么选才环保无异味？胶粘铺装专用胶选型与验收指南",
     "医院与养老院地面采购避坑：耐石SPC防滑防潮指标核查清单",
     "养猫养狗家庭必看！锁扣重竹地板抗抓耐磨实话实说",
     "工程方实地考察SPC石塑地板工厂看什么？产线设备与验厂清单",
