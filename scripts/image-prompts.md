@@ -81,3 +81,19 @@ Article #119, 16:9 horizontal commercial studio photography. English prompt: Ult
 ```
 
 ---
+
+## 第 122 篇 | 锁扣重竹地板抗抓耐磨实话实说：养猫养狗家庭选型与防护指南
+
+- **发布时间**：2026-12-24 00:50:06（生成模型：`gemini-web-account`）
+- **对应 Slug**：`122-yinai-suokou-zhongzhu-diban-yangchong-kangzhua`
+- **博文路径**：`src/content/news/122-yinai-suokou-zhongzhu-diban-yangchong-kangzhua.md`
+- **图片名称**：`122-yinai-suokou-zhongzhu-diban-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/122-yinai-suokou-zhongzhu-diban-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/122-yinai-suokou-zhongzhu-diban-yangchong-kangzhua`
+- **16:9 封面图制作提示词**：
+
+```text
+English Prompt: Commercial interior architectural photography in 16:9 widescreen aspect ratio, bright modern pet-friendly living room featuring warm light-natural matte brushed click-lock strand woven bamboo flooring with subtle fine wood grain and tight interlocking seams. A golden retriever trotting playfully and a British Shorthair cat resting near a ceramic water bowl on a minimalist mat. Soft natural morning sunlight through sheer curtains, highlighting low-gloss anti-slip floor texture free of harsh glare. A sleek minimalist material sample card in the lower-right foreground subtly reading 'YINAI 宜耐地板' in deep slate and muted bamboo-gold tones. Shot on full-frame 35mm lens, shallow depth of field focused on flooring grain and paw contact area, crisp editorial magazine quality, true-to-life colors, no watermarks. | 中文画面说明（第122篇封面图）：16:9横版现代采光家居商业摄影。主视觉为浅原木色哑光拉丝纹锁扣重竹地板，接缝紧密自然；金毛犬轻快走过、英短猫在饮水垫旁小憩，柔和自然侧光凸显低光泽微拉丝表层的温润触感与防滑肌理。前景右下角自然摆放一张极简色卡，低对比度印有“YINAI 宜耐地板”标识，整体色调克制真实，呈现专业建材期刊质感。
+```
+
+---
