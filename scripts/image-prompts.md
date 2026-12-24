@@ -2,22 +2,6 @@
 
 > 说明：以下图片已使用占位图自动生成对应文件名并写入博文。本地生图（16:9 比例）完成后，直接按对应文件名覆盖保存至 `public/d/file/news/2026/` 目录即可。
 
-## 第 117 篇 | 25mm耐久家具板材：实木感床架与办公桌应用优势及加工要点
-
-- **发布时间**：2026-12-19 09:11:30（生成模型：`gemini-web-account`）
-- **对应 Slug**：`117-yinai-naijiu-jiajubancai-chuangjia-bangongzhuo`
-- **博文路径**：`src/content/news/117-yinai-naijiu-jiajubancai-chuangjia-bangongzhuo.md`
-- **图片名称**：`117-yinai-naijiu-jiajubancai-chuangjia-fengmian.jpg`
-- **图片保存路径**：`public/d/file/news/2026/117-yinai-naijiu-jiajubancai-chuangjia-fengmian.jpg`
-- **官网预览地址**：`https://www.yinai.cn/news/117-yinai-naijiu-jiajubancai-chuangjia-bangongzhuo`
-- **16:9 封面图制作提示词**：
-
-```text
-English prompt: Commercial interior and architectural material photography, 16:9 widescreen composition, bright natural morning daylight streaming across a minimalist showroom studio. On the left, a thick 25mm engineered laminated bamboo durable furniture board crafted into a sleek solid-wood-feel bed frame corner joint with warm honey-amber natural grain and clean chamfered edges; on the right, a wide-span modern office desk tabletop showing crisp multi-ply 25mm cross-section edge detail, matte brass cable grommet, and brushed steel monitor clamp resting firmly without indentation. In the foreground on a light limestone surface sits a neatly cut 25mm board swatch block with a subtle laser-engraved YINAI logo on its smooth matte edge. Clean bright tones, shallow depth of field, authentic wood-bamboo fiber texture, ultra-sharp editorial lighting, no dark overlays, no clutter, photorealistic, shot on Hasselblad 50mm f/5.6, aspect ratio 16:9. 中文画面说明：第117篇封面图采用16:9横版明亮商业摄影构图，自然采光下的极简建材展厅空间。左侧展示由25mm厚耐久竹木家具板打造的实木感床架转角榫接与倒角细节，右侧呈现大跨度现代办公桌台面及25mm多层致密截面质感（含金属夹具稳定夹持效果）；前景浅色石材台面上摆放一块精致的25mm板材切块样板，侧边带有克制清晰的“宜耐地板”或“YINAI”激光微雕标识，整体通透明亮、木竹纹理真实锐利，避免过暗压色背景。
-```
-
----
-
 ## 第 118 篇 | 平压普竹地板打造原木风：预算有限省一半钱的实用选型指南
 
 - **发布时间**：2026-12-20 00:50:11（生成模型：`gemini-web-account`）
