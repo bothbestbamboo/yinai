@@ -2,22 +2,6 @@
 
 > 说明：以下图片已使用占位图自动生成对应文件名并写入博文。本地生图（16:9 比例）完成后，直接按对应文件名覆盖保存至 `public/d/file/news/2026/` 目录即可。
 
-## 第 118 篇 | 平压普竹地板打造原木风：预算有限省一半钱的实用选型指南
-
-- **发布时间**：2026-12-20 00:50:11（生成模型：`gemini-web-account`）
-- **对应 Slug**：`118-pingya-puzhu-diban-yuanmufeng-xuanxing`
-- **博文路径**：`src/content/news/118-pingya-puzhu-diban-yuanmufeng-xuanxing.md`
-- **图片名称**：`118-pingya-puzhu-diban-yuanmufeng-fengmian.jpg`
-- **图片保存路径**：`public/d/file/news/2026/118-pingya-puzhu-diban-yuanmufeng-fengmian.jpg`
-- **官网预览地址**：`https://www.yinai.cn/news/118-pingya-puzhu-diban-yuanmufeng-xuanxing`
-- **16:9 封面图制作提示词**：
-
-```text
-16:9 wide horizontal commercial architectural photography, sunlit minimalist natural-wood style living room featuring flat-pressed natural bamboo flooring (warm pale honey-cream tone, broad horizontal bamboo planks with delicate authentic bamboo node grain and low-sheen matte UV finish). Low-saturation cream linen sofa, pale oak coffee table, sheer white curtains filtering soft morning sunlight that casts gentle elongated shadows across the floor, green indoor ficus plant in a ceramic pot. Resting neatly on the foreground corner of the bamboo floor is a small minimalist bamboo sample card with subtle dark-green embossed lettering 'YINAI 宜耐地板'. Shot on 35mm lens, crisp natural bamboo grain, editorial composition with soft negative space in the upper-left for headline layout, magazine-grade natural daylight, realistic textures, no extra cluttered text or watermarks. ｜ 中文画面说明：第118篇封面图，16:9横版商业空间摄影。阳光通透的浅色原木风客厅，地面大面积铺设原竹本色平压普竹地板，清晰呈现宽幅舒展的水平竹节纹理与柔和哑光质感；空间搭配米白亚麻沙发、浅橡木茶几、纱帘晨光与陶瓷盆栽，光影层次自然。前景地板角落摆放一张简约实样卡片，细腻压印“YINAI 宜耐地板”标识，左上区域适度留白便于排版标题。
-```
-
----
-
 ## 第 119 篇 | 竹地板环保与稳定性核心优势拆解：宜耐地板从选材到品控全解析
 
 - **发布时间**：2026-12-21 00:50:06（生成模型：`gemini-web-account`）

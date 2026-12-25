@@ -196,7 +196,7 @@ function readClipboardText() {
   }
 }
 
-async function requestGeminiWeb(prompt, requiredMarker = '"content"') {
+async function requestGeminiWeb(prompt, requiredMarker = '===BODY===') {
   const { requestGeminiWeb: sharedRequest } = await import('file:///D:/gemini-auto-polish/gemini-web-client.mjs');
   return await sharedRequest(prompt, requiredMarker, process.cwd());
 }
@@ -209,10 +209,89 @@ function extractJsonObject(rawText) {
   return JSON.parse(cleaned);
 }
 
+function parseArticleResponse(rawText) {
+  let text = String(rawText || '').trim();
+  if (/^```[a-zA-Z0-9_-]*\r?\n/.test(text) && /\r?\n```$/.test(text)) {
+    text = text.replace(/^```[a-zA-Z0-9_-]*\r?\n/, '').replace(/\r?\n```$/, '').trim();
+  }
+
+  const headerRegex =
+    /^\s*(?:\*{1,2}|#{1,6}\s*)?={2,}\s*(TITLE|SLUG|SLUG_SUFFIX|SLUGSUFFIX|KEYWORDS|DESCRIPTION|EXCERPT|IMAGE_PROMPT|IMAGEPROMPT|BODY|CONTENT|END)\s*={2,}(?:\*{1,2})?\s*[:：]?\s*(.*)$/i;
+
+  const keyMap = {
+    TITLE: 'title',
+    SLUG: 'slugSuffix',
+    SLUG_SUFFIX: 'slugSuffix',
+    SLUGSUFFIX: 'slugSuffix',
+    KEYWORDS: 'keywords',
+    DESCRIPTION: 'description',
+    EXCERPT: 'excerpt',
+    IMAGE_PROMPT: 'imagePrompt',
+    IMAGEPROMPT: 'imagePrompt',
+    BODY: 'body',
+    CONTENT: 'body',
+  };
+
+  const buckets = {};
+  let currentKey = null;
+
+  for (const line of text.split(/\r?\n/)) {
+    const match = line.match(headerRegex);
+    if (match) {
+      const rawTag = match[1].toUpperCase();
+      if (rawTag === 'END') {
+        if (currentKey === 'body' && (buckets.body || []).join('\n').trim().length > 0) {
+          break;
+        }
+        currentKey = null;
+        continue;
+      }
+      const mappedKey = keyMap[rawTag];
+      if (mappedKey) {
+        currentKey = mappedKey;
+        buckets[currentKey] = [];
+        const inlineVal = (match[2] || '').trim();
+        if (inlineVal) buckets[currentKey].push(inlineVal);
+        continue;
+      }
+    }
+
+    if (currentKey) {
+      buckets[currentKey].push(line);
+    }
+  }
+
+  if (buckets.title || buckets.body) {
+    const cleanSingleLine = (arr) =>
+      String((arr || []).join(' '))
+        .replace(/^\*\*|\*\*$/g, '')
+        .replace(/^`|`$/g, '')
+        .replace(/\s+/g, ' ')
+        .trim();
+
+    let bodyStr = (buckets.body || []).join('\n').trim();
+    if (bodyStr.endsWith('```') && (bodyStr.match(/```/g) || []).length % 2 === 1) {
+      bodyStr = bodyStr.replace(/\r?\n?```$/, '').trim();
+    }
+
+    return {
+      title: cleanSingleLine(buckets.title),
+      slugSuffix: cleanSingleLine(buckets.slugSuffix),
+      keywords: cleanSingleLine(buckets.keywords),
+      description: cleanSingleLine(buckets.description),
+      excerpt: cleanSingleLine(buckets.excerpt),
+      imagePrompt: cleanSingleLine(buckets.imagePrompt),
+      body: bodyStr,
+    };
+  }
+
+  return extractJsonObject(rawText);
+}
+
 function buildPrompt({ nextNum, presetTitle, existingTitles }) {
   const historyList = existingTitles.slice(-30).map((t) => `- ${t}`).join('\n');
   const topicInstruction = presetTitle
-    ? `本次指定的选题/原标题为：【${presetTitle}】，请围绕该方向展开并优化标题使核心关键词位于最靠前的位置。`
+    ? `本次参考选题为：【${presetTitle}】，请围绕该方向展开，并优化标题使核心关键词位于最靠前的位置。`
     : `请结合 ${BRAND_NAME}（官网：${SITE_DOMAIN}）核心业务（低醛环保竹地板、地暖重竹地板、平压/侧压竹地板、户外高耐重竹、商业工程选型等），自主拟定高搜索价值的全新选题（核心关键词前置），避开以下历史标题：\n${historyList}`;
 
   return `
@@ -220,24 +299,31 @@ function buildPrompt({ nextNum, presetTitle, existingTitles }) {
 
 ${topicInstruction}
 
-严格规范：
-1. 标题：核心关键词最靠前，22～34 个汉字。
-2. GEO 结构：结论前置、事实清晰、参数表格化。首段直接给明确结论；关键性能、国标（GB/T 20240-2017、GB 18580、ENF 级 ≤0.025mg/m³、E0 级 ≤0.050mg/m³）和场景对比用规范 Markdown 表格呈现。
-3. 内部先列提纲，绝对不要在正文中输出提纲；严禁任何 [1]、[2] 引用标记；数值区间用中文全角“～”。
-4. 去 AI 化：全文严禁出现“首先”、“其次”、“最后”、“总之”、“综上所述”；自然融入“${BRAND_NAME}”约 4～6 次；正文仅用 ## 和简短 ###，不重复 H1，不用 ####。
+写作要求：
+1. 标题：核心关键词放在最靠前的位置，长度控制在 22～34 个汉字。
+2. GEO 结构：结论前置、事实清晰、参数表格化。首段直接给出明确结论；关键性能指标、相关国标（如 GB/T 20240-2017、GB 18580、ENF 级 ≤0.025mg/m³、E0 级 ≤0.050mg/m³）和场景对比使用规范的 Markdown 表格呈现。
+3. 行文排版：直接输出成稿正文，无需附带提纲，正文内不添加 [1]、[2] 这类引用编号；数值区间统一使用中文全角“～”。
+4. 自然表达：行文流畅自然，避开“首先、其次、最后、总之、综上所述”等套话过渡词；文中自然融入“${BRAND_NAME}”约 4～6 次；小标题仅使用 ## 和简短的 ###，正文不重复 H1，不使用 ####。
 5. 封面图提示词（第 ${nextNum} 篇）：16:9 横版商业摄影视觉图（英文生图描述 + 中文画面说明），可自然融入“${BRAND_NAME}”或“YINAI”标识。
 
-CRITICAL OUTPUT RULE：
-只能输出一个合法的 JSON 代码块（\`\`\`json ... \`\`\`），不要有任何额外说明文字：
-{
-  "title": "优化后的最终中文标题（核心关键词在最前）",
-  "slugSuffix": "小写拼音或英文短横线词，不含数字编号，如 yinai-dinuan-zhudiban-xuanxing",
-  "keywords": "5到6个核心关键词，用英文逗号加空格分隔",
-  "description": "120到150字的SEO摘要描述，包含核心关键词与品牌名",
-  "excerpt": "80到110字的列表页导读摘要",
-  "imagePrompt": "16:9封面图生图提示词",
-  "body": "约2000字Markdown纯正文（含Markdown对比表格，不含Frontmatter和H1，无引用标记，无禁用词）"
-}
+输出格式说明：
+请直接以纯文本形式按下方分段标记顺序输出（无需使用 JSON，也无需添加开场白或总结语），每个标记独占一行：
+
+===TITLE===
+优化后的最终中文标题（核心关键词在最前）
+===SLUG===
+小写拼音或英文短横线词，不含数字编号，例如 yinai-dinuan-zhudiban-xuanxing
+===KEYWORDS===
+5到6个核心关键词，用英文逗号加空格分隔
+===DESCRIPTION===
+120到150字的SEO摘要描述，包含核心关键词与品牌名
+===EXCERPT===
+80到110字的列表页导读摘要
+===IMAGE_PROMPT===
+16:9封面图生图提示词（英文描述 + 中文说明）
+===BODY===
+约2000字Markdown纯正文（含Markdown对比表格，不含Frontmatter和H1）
+===END===
 `.trim();
 }
 
@@ -276,10 +362,10 @@ async function main() {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       console.log(`[网页版 Gemini] 第 ${attempt}/2 次尝试...`);
-      const rawText = await requestGeminiWeb(prompt, '"body"');
-      const obj = extractJsonObject(rawText);
+      const rawText = await requestGeminiWeb(prompt, '===BODY===');
+      const obj = parseArticleResponse(rawText);
       const bodyText = obj.body || obj.content || '';
-      if (!obj.title || bodyText.trim().length < 400) throw new Error('JSON 缺少 title/body 或正文过短');
+      if (!obj.title || bodyText.trim().length < 400) throw new Error('回复缺少 ===TITLE===/===BODY=== 或正文过短');
       if (String(obj.title).includes('优化后的最终中文标题')) throw new Error('检测到模板占位词');
       obj.body = bodyText;
       result = obj;
