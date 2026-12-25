@@ -65,3 +65,19 @@ English Prompt: Commercial interior architectural photography in 16:9 widescreen
 ```
 
 ---
+
+## 第 123 篇 | SPC石塑地板生产工艺与品质验收指南：核心产线设备与检测指标解析
+
+- **发布时间**：2026-12-25 16:45:23（生成模型：`gemini-web-account`）
+- **对应 Slug**：`123-spc-shisu-diban-shengchan-gongyi-pinzhi-yanshou`
+- **博文路径**：`src/content/news/123-spc-shisu-diban-shengchan-gongyi-pinzhi-yanshou.md`
+- **图片名称**：`123-spc-shisu-diban-shengchan-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/123-spc-shisu-diban-shengchan-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/123-spc-shisu-diban-shengchan-gongyi-pinzhi-yanshou`
+- **16:9 封面图制作提示词**：
+
+```text
+English Prompt: Wide-angle commercial industrial photography of a modern automated SPC stone plastic flooring production line inside a clean, brightly lit manufacturing facility, 16:9 aspect ratio. In the foreground, a quality control engineer wearing a clean dark navy uniform with a subtle white "YINAI" logo on the chest inspects an oak-textured SPC flooring plank using a digital vernier caliper over a stainless steel inspection table, with precision locking click-joints and cross-section layers clearly visible. In the softly blurred background, a heavy-duty conical twin-screw extruder and four-roll calendering line run smoothly with continuous rigid SPC sheets moving along rollers, subtle wall signage reading "宜耐地板 YINAI" in crisp minimalist typography. Natural industrial LED lighting, cool steel tones balanced with warm natural wood grain planks, razor-sharp focus, ultra-realistic 8K commercial documentary style, no messy clutter, no watermarks. 中文画面说明：16:9 横版现代工业商业摄影视觉图。画面呈现洁净明亮的现代化 SPC 石塑地板自动化生产车间，前景为身穿深蓝工装（胸口带简洁白色“YINAI”标识）的质检工程师，正在不锈钢检验台上使用数显游标卡尺精密测量一块橡木纹理 SPC 地板的锁扣公差与基材断面层次；景深虚化的中后景为大型锥形双螺杆挤出机与四辊压延覆合产线，墙面自然融入极简风格的“宜耐地板 YINAI”标识。整体冷色调工业金属质感与暖色原木纹地板形成专业对比，光影通透、细节锐利，凸显智能制造与严苛品控形象。
+```
+
+---

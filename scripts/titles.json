@@ -163,9 +163,10 @@
     "model": "gemini-web-account"
   },
   {
-    "title": "工程方实地考察SPC石塑地板工厂看什么？产线设备与验厂清单",
-    "slug": "",
-    "published": false
+    "title": "SPC石塑地板生产工艺与品质验收指南：核心产线设备与检测指标解析",
+    "slug": "123-spc-shisu-diban-shengchan-gongyi-pinzhi-yanshou",
+    "published": true,
+    "model": "gemini-web-account"
   },
   {
     "title": "大尺寸餐桌茶几怎么选板？30mm耐久家具板抗弯性能与封边解析",
