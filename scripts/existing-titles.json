@@ -1,12 +1,12 @@
 {
-  "updatedAt": "2026-12-25T05:01:06.793Z",
+  "updatedAt": "2026-12-26T05:01:19.696Z",
   "stats": {
     "totalRecords": 150,
     "uniqueTitlesForDedup": 150,
-    "unpublishedInQueue": 37,
+    "unpublishedInQueue": 36,
     "lowWatermark": 15,
     "needReplenish": false,
-    "nextArticleNumber": 123
+    "nextArticleNumber": 124
   },
   "entries": [
     {
@@ -144,6 +144,12 @@
     {
       "slug": "122-yinai-suokou-zhongzhu-diban-yangchong-kangzhua",
       "finalTitle": "锁扣重竹地板抗抓耐磨实话实说：养猫养狗家庭选型与防护指南",
+      "plannedTitle": "",
+      "published": true
+    },
+    {
+      "slug": "123-spc-shisu-diban-shengchan-gongyi-pinzhi-yanshou",
+      "finalTitle": "SPC石塑地板生产工艺与品质验收指南：核心产线设备与检测指标解析",
       "plannedTitle": "",
       "published": true
     },
@@ -689,12 +695,6 @@
     },
     {
       "slug": "",
-      "finalTitle": "工程方实地考察SPC石塑地板工厂看什么？产线设备与验厂清单",
-      "plannedTitle": "",
-      "published": false
-    },
-    {
-      "slug": "",
       "finalTitle": "大尺寸餐桌茶几怎么选板？30mm耐久家具板抗弯性能与封边解析",
       "plannedTitle": "",
       "published": false
@@ -934,6 +934,7 @@
     "家装地板胶环保无异味怎么选？胶粘铺装专用胶选型与验收指南",
     "耐石SPC防滑防潮指标核查：医院与养老院地面采购避坑指南",
     "锁扣重竹地板抗抓耐磨实话实说：养猫养狗家庭选型与防护指南",
+    "SPC石塑地板生产工艺与品质验收指南：核心产线设备与检测指标解析",
     "我国竹产业化进程明显加快 60%以上竹地板销往国外",
     "户外重竹地板的保养技巧",
     "竹家具板材有何优势",
@@ -1024,7 +1025,6 @@
     "以竹代木低碳竹地板助推绿色建筑升级：宜耐地板工艺与工程选型指南",
     "竹木地板好打理又耐脏吗？懒人装修选型参数表与清洁实测指南",
     "户外重竹地板防开裂防腐全解析：宜耐室外铺装工艺与选型指南",
-    "工程方实地考察SPC石塑地板工厂看什么？产线设备与验厂清单",
     "大尺寸餐桌茶几怎么选板？30mm耐久家具板抗弯性能与封边解析",
     "工程项目方看重花色库？宜耐耐石SPC地板多纹理定制优势解析",
     "旧房翻新不想砸地砖？锁扣重竹地板直接铺省心吗？",
