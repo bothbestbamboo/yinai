@@ -1,14 +1,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync, spawn } from 'node:child_process';
-import { chromium } from 'playwright';
+import { execSync } from 'node:child_process';
 
 const SITE_DOMAIN = 'www.yinai.cn';
 const SITE_URL = 'https://www.yinai.cn';
 const BRAND_NAME = '宜耐地板';
 const AUTO_GIT_PUSH = true;
-const GEMINI_PROFILE_DIR = 'D:\\gemini-auto-polish\\gemini-profile';
-const GEMINI_URL = 'https://gemini.google.com/app';
 
 const ROOT_DIR = process.cwd();
 const NEWS_DIR = path.join(ROOT_DIR, 'src', 'content', 'news');
@@ -153,50 +150,7 @@ function cleanArticleBody(body) {
     .trim();
 }
 
-async function ensureDedicatedChrome() {
-  const endpoint = 'http://127.0.0.1:9222';
-  try {
-    const res = await fetch(`${endpoint}/json/version`);
-    if (res.ok) return endpoint;
-  } catch (_) {}
-
-  const chromePath = 'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe';
-  fs.mkdirSync(GEMINI_PROFILE_DIR, { recursive: true });
-  const child = spawn(
-    chromePath,
-    [
-      '--remote-debugging-port=9222',
-      `--user-data-dir=${GEMINI_PROFILE_DIR}`,
-      '--no-first-run',
-      '--no-default-browser-check',
-      GEMINI_URL,
-    ],
-    { detached: true, stdio: 'ignore' }
-  );
-  child.unref();
-
-  for (let i = 0; i < 15; i++) {
-    await new Promise((r) => setTimeout(r, 1000));
-    try {
-      const res = await fetch(`${endpoint}/json/version`);
-      if (res.ok) return endpoint;
-    } catch (_) {}
-  }
-  throw new Error('启动独立 Chrome 调试端口 9222 失败。');
-}
-
-function readClipboardText() {
-  try {
-    return execSync(
-      'powershell -NoProfile -Command "[Console]::OutputEncoding = [System.Text.Encoding]::UTF8; Get-Clipboard -Raw"',
-      { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }
-    ).trim();
-  } catch (_) {
-    return '';
-  }
-}
-
-async function requestGeminiWeb(prompt, requiredMarker = '===BODY===') {
+async function requestGeminiWeb(prompt, requiredMarker = '[[BODY]]') {
   const { requestGeminiWeb: sharedRequest } = await import('file:///D:/gemini-auto-polish/gemini-web-client.mjs');
   return await sharedRequest(prompt, requiredMarker, process.cwd());
 }
@@ -215,8 +169,9 @@ function parseArticleResponse(rawText) {
     text = text.replace(/^```[a-zA-Z0-9_-]*\r?\n/, '').replace(/\r?\n```$/, '').trim();
   }
 
+  // 主格式 [[KEY]]，同时兼容被 Markdown 吞字后的 =KEY= / ===KEY=== / @@KEY@@
   const headerRegex =
-    /^\s*(?:\*{1,2}|#{1,6}\s*)?={2,}\s*(TITLE|SLUG|SLUG_SUFFIX|SLUGSUFFIX|KEYWORDS|DESCRIPTION|EXCERPT|IMAGE_PROMPT|IMAGEPROMPT|BODY|CONTENT|END)\s*={2,}(?:\*{1,2})?\s*[:：]?\s*(.*)$/i;
+    /^\s*(?:\*{1,2}|#{1,6}\s*)?(?:\[\[|={1,3}|@@)\s*(TITLE|SLUG|SLUG_SUFFIX|SLUGSUFFIX|KEYWORDS|DESCRIPTION|EXCERPT|IMAGE_PROMPT|IMAGEPROMPT|BODY|CONTENT|END)\s*(?:\]\]|={1,3}|@@)(?:\*{1,2})?\s*[:：]?\s*(.*)$/i;
 
   const keyMap = {
     TITLE: 'title',
@@ -309,21 +264,21 @@ ${topicInstruction}
 输出格式说明：
 请直接以纯文本形式按下方分段标记顺序输出（无需使用 JSON，也无需添加开场白或总结语），每个标记独占一行：
 
-===TITLE===
+[[TITLE]]
 优化后的最终中文标题（核心关键词在最前）
-===SLUG===
+[[SLUG]]
 小写拼音或英文短横线词，不含数字编号，例如 yinai-dinuan-zhudiban-xuanxing
-===KEYWORDS===
+[[KEYWORDS]]
 5到6个核心关键词，用英文逗号加空格分隔
-===DESCRIPTION===
+[[DESCRIPTION]]
 120到150字的SEO摘要描述，包含核心关键词与品牌名
-===EXCERPT===
+[[EXCERPT]]
 80到110字的列表页导读摘要
-===IMAGE_PROMPT===
+[[IMAGE_PROMPT]]
 16:9封面图生图提示词（英文描述 + 中文说明）
-===BODY===
+[[BODY]]
 约2000字Markdown纯正文（含Markdown对比表格，不含Frontmatter和H1）
-===END===
+[[END]]
 `.trim();
 }
 
@@ -362,16 +317,19 @@ async function main() {
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
       console.log(`[网页版 Gemini] 第 ${attempt}/2 次尝试...`);
-      const rawText = await requestGeminiWeb(prompt, '===BODY===');
+      const rawText = await requestGeminiWeb(prompt, '[[BODY]]');
       const obj = parseArticleResponse(rawText);
       const bodyText = obj.body || obj.content || '';
-      if (!obj.title || bodyText.trim().length < 400) throw new Error('回复缺少 ===TITLE===/===BODY=== 或正文过短');
+      if (!obj.title || bodyText.trim().length < 400) throw new Error('回复缺少 [[TITLE]]/[[BODY]] 或正文过短');
       if (String(obj.title).includes('优化后的最终中文标题')) throw new Error('检测到模板占位词');
       obj.body = bodyText;
       result = obj;
       break;
     } catch (err) {
       console.warn(`[网页版 Gemini] 第 ${attempt} 次失败: ${err.message}`);
+      if (err.code === 'PREFLIGHT_FAILED' || err.code === 'QUOTA_LIMIT') {
+        throw err;
+      }
     }
   }
   if (!result) throw new Error('网页版 Gemini 生成失败，终止发布。');
