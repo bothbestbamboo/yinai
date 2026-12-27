@@ -65,3 +65,19 @@ Editorial architectural interior photography in 16:9 widescreen aspect ratio, br
 ```
 
 ---
+
+## 第 125 篇 | 工程项目方看重花色库？宜耐耐石SPC地板多纹理定制优势解析
+
+- **发布时间**：2026-12-28 04:18:09（生成模型：`Pro`）
+- **对应 Slug**：`125-yinai-naishi-spc-huaseku-duowenli-dingzhi`
+- **博文路径**：`src/content/news/125-yinai-naishi-spc-huaseku-duowenli-dingzhi.md`
+- **图片名称**：`125-yinai-naishi-spc-huaseku-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/125-yinai-naishi-spc-huaseku-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/125-yinai-naishi-spc-huaseku-duowenli-dingzhi`
+- **16:9 封面图制作提示词**：
+
+```text
+Editorial commercial architectural photography in 16:9 widescreen aspect ratio, bright modern interior design studio and engineering material library showcasing a curated array of rigid SPC stone plastic flooring sample boards arranged neatly across a matte limestone worktable. Diverse photorealistic surface textures displayed side by side: warm natural European oak with EIR synchronized wood grain, cool architectural gray micro-cement, muted pale walnut, terrazzo stone speckle, and deep smoky ash plank profiles clearly revealing dense light-cream mineral core cross-sections and precision click-lock joints in 4mm to 12mm thickness options. Crisp 4000K architectural daylight mixing with soft natural window light reveals low-gloss anti-glare matte finishes without harsh reflections. A rolled minimalist floor plan blueprint and brass caliper rest unobtrusively near one edge, alongside a clean brushed slate-gray sample binder subtly displaying the crisp typography 'YINAI 宜耐地板'. Shot on full-frame 35mm lens, high-angle 3/4 catalog perspective, razor-sharp focus on embossing grain depth and plank edge profiles, refined neutral studio backdrop softly blurred, realistic shadow transitions, no clutter, no extra floating graphics, no watermarks.
+```
+
+---
