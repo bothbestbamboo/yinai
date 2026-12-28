@@ -65,3 +65,19 @@ Editorial commercial architectural photography in 16:9 widescreen aspect ratio, 
 ```
 
 ---
+
+## 第 126 篇 | 旧房翻新不想砸地砖？锁扣重竹地板直接铺装条件与避坑指南
+
+- **发布时间**：2026-12-29 04:12:39（生成模型：`Pro`）
+- **对应 Slug**：`126-jiufang-fanxin-suokou-zhongzhu-diban-zhijie-pu`
+- **博文路径**：`src/content/news/126-jiufang-fanxin-suokou-zhongzhu-diban-zhijie-pu.md`
+- **图片名称**：`126-jiufang-fanxin-suokou-zhongzhu-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/126-jiufang-fanxin-suokou-zhongzhu-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/126-jiufang-fanxin-suokou-zhongzhu-diban-zhijie-pu`
+- **16:9 封面图制作提示词**：
+
+```text
+Editorial architectural interior photography in 16:9 widescreen aspect ratio, bright contemporary renovated apartment living room showing clean renovation progress where warm natural matte-finished 14mm click-lock strand woven bamboo flooring planks are being dry-laid directly over existing clean light-gray matte ceramic floor tiles without demolition. A crisp diagonal installation transition crosses the lower foreground: neatly aligned existing tiles covered partially by a thin dark charcoal moisture-proof IXPE acoustic underlayment and vapor film, revealing precisely milled interlocking click-joints and dense bamboo cross-section layers of the freshly clicked planks. Natural soft morning daylight pours through sheer white curtains, highlighting realistic fine bamboo grain, low-gloss anti-slip sheen free of harsh glare, and generous sunlit living room depth with minimalist neutral sofa and baseboard trim softly blurred behind. A subtle brass folding ruler and a compact matte slate-gray material sample card reading 'YINAI 宜耐地板' rest unobtrusively near the installation edge. Shot on full-frame 35mm lens, shallow depth of field focused on the tile-underlayment-bamboo layered transition and tight locking seam, crisp documentary magazine quality, natural realistic shadows, no dust clutter, no floating UI graphics, no watermarks.
+```
+
+---
