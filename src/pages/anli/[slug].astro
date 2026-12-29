@@ -3,7 +3,9 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import SubBanner from '../../components/SubBanner.astro';
-import { getAllAnli, getAnliUrl } from '../../utils/content';
+import RelatedProducts from '../../components/RelatedProducts.astro';
+import { getAllAnli, getAllProducts, getAnliUrl } from '../../utils/content';
+import { matchRelatedProducts } from '../../utils/relatedProducts';
 
 export async function getStaticPaths() {
   const list = await getAllAnli();
@@ -19,6 +21,21 @@ export async function getStaticPaths() {
 
 const { entry, prevItem, nextItem } = Astro.props;
 const { Content } = await render(entry);
+
+// 智能匹配 3 款同系列产品，并从左侧栏热销商品中排除，杜绝重复
+const allProducts = await getAllProducts();
+const { series: activeSeries, products: relatedProducts } = matchRelatedProducts(
+  allProducts,
+  {
+    title: entry.data.title,
+    keywords: entry.data.keywords,
+    description: entry.data.description,
+    summary: entry.data.summary,
+    body: entry.body ?? '',
+  },
+  3
+);
+const excludeSlugs = relatedProducts.map((p) => p.data.slugName);
 ---
 <BaseLayout
   title={`${entry.data.title} - 工程案例 | 宜耐地板`}
@@ -35,7 +52,7 @@ const { Content } = await render(entry);
   </div>
 
   <div class="w sub-layout">
-    <Sidebar />
+    <Sidebar excludeSlugs={excludeSlugs} />
 
     <article class="news-deta">
       <div class="news-deta-cont">
@@ -50,6 +67,8 @@ const { Content } = await render(entry);
           {entry.data.summary && <p>{entry.data.summary}</p>}
           <Content />
         </div>
+
+        <RelatedProducts products={relatedProducts} series={activeSeries} />
       </div>
       <div class="pian">
         <p>

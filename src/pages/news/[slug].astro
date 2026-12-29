@@ -3,7 +3,9 @@ import { render } from 'astro:content';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Sidebar from '../../components/Sidebar.astro';
 import SubBanner from '../../components/SubBanner.astro';
-import { getAllNewsRaw, getMainNews, getNewsUrl } from '../../utils/content';
+import RelatedProducts from '../../components/RelatedProducts.astro';
+import { getAllNewsRaw, getAllProducts, getMainNews, getNewsUrl } from '../../utils/content';
+import { matchRelatedProducts } from '../../utils/relatedProducts';
 
 export async function getStaticPaths() {
   const allRaw = await getAllNewsRaw();
@@ -44,6 +46,21 @@ const isCoverAlreadyInBody = Boolean(
     (rawBody.includes(coverImage) || (decodedCover && rawBody.includes(decodedCover)))
 );
 const showCover = Boolean(coverImage && !isCoverAlreadyInBody);
+
+// 智能匹配 3 款同系列产品，并把这 3 款从左侧栏热销商品中排除，杜绝重复
+const allProducts = await getAllProducts();
+const { series: activeSeries, products: relatedProducts } = matchRelatedProducts(
+  allProducts,
+  {
+    title: entry.data.title,
+    keywords: entry.data.keywords,
+    description: entry.data.description,
+    summary: entry.data.excerpt,
+    body: rawBody,
+  },
+  3
+);
+const excludeSlugs = relatedProducts.map((p) => p.data.slugName);
 ---
 <BaseLayout
   title={entry.data.title}
@@ -60,7 +77,7 @@ const showCover = Boolean(coverImage && !isCoverAlreadyInBody);
   </div>
 
   <div class="w sub-layout">
-    <Sidebar />
+    <Sidebar excludeSlugs={excludeSlugs} />
 
     <article class="news-deta">
       <div class="news-deta-cont">
@@ -86,6 +103,8 @@ const showCover = Boolean(coverImage && !isCoverAlreadyInBody);
         <div class="news-deta-body">
           <Content />
         </div>
+
+        <RelatedProducts products={relatedProducts} series={activeSeries} />
       </div>
       <div class="pian">
         <p>

@@ -1,0 +1,581 @@
+[
+  {
+    "url": "/product/naimo/bensuo",
+    "label": "本色锁扣重竹地板（E8822）",
+    "category": "naimo",
+    "tier": 1,
+    "priority": 100,
+    "keywords": [
+      "本色锁扣重竹地板",
+      "本色锁扣重竹",
+      "E8822"
+    ]
+  },
+  {
+    "url": "/product/naimo/tansuo",
+    "label": "碳化锁扣重竹地板（E8821）",
+    "category": "naimo",
+    "tier": 1,
+    "priority": 100,
+    "keywords": [
+      "碳化锁扣重竹地板",
+      "碳化锁扣重竹",
+      "E8821"
+    ]
+  },
+  {
+    "url": "/product/naimo/benshizhong",
+    "label": "本色实心重竹地板（E8820）",
+    "category": "naimo",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "本色实心重竹地板",
+      "本色重竹地板",
+      "E8820"
+    ]
+  },
+  {
+    "url": "/product/naimo/tanshizhong",
+    "label": "碳化实心重竹地板（E8819）",
+    "category": "naimo",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "碳化实心重竹地板",
+      "碳化重竹地板",
+      "E8819"
+    ]
+  },
+  {
+    "url": "/product/naimo/huanghuali",
+    "label": "黄花梨重竹地板（E8823）",
+    "category": "naimo",
+    "tier": 1,
+    "priority": 95,
+    "keywords": [
+      "黄花梨重竹地板",
+      "E8823"
+    ]
+  },
+  {
+    "url": "/product/naifu/stdabolang",
+    "label": "深碳大波浪重竹户外地板（E9904）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 100,
+    "keywords": [
+      "深碳大波浪重竹户外地板",
+      "深碳大波浪",
+      "大波浪重竹户外地板",
+      "E9904"
+    ]
+  },
+  {
+    "url": "/product/naifu/ztdabolang",
+    "label": "中碳大波浪重竹户外地板（E9903）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "中碳大波浪重竹户外地板",
+      "中碳大波浪",
+      "E9903"
+    ]
+  },
+  {
+    "url": "/product/naifu/stxibowen",
+    "label": "深碳细波纹重竹户外地板（E9902）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "深碳细波纹重竹户外地板",
+      "细波纹重竹户外地板",
+      "E9902"
+    ]
+  },
+  {
+    "url": "/product/naifu/stxiaogoucao",
+    "label": "深碳小沟槽重竹户外地板（E9906）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 96,
+    "keywords": [
+      "深碳小沟槽重竹户外地板",
+      "小沟槽重竹户外地板",
+      "E9906"
+    ]
+  },
+  {
+    "url": "/product/naifu/stshuangmianpin",
+    "label": "深碳双面平户外重竹地板（E9917）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 96,
+    "keywords": [
+      "双面平户外重竹地板",
+      "深碳双面平",
+      "E9917"
+    ]
+  },
+  {
+    "url": "/product/naifu/shentan30mm",
+    "label": "深碳25mm/30mm/40mm厚户外地板（E9924）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 97,
+    "keywords": [
+      "30mm户外地板",
+      "景区栈道",
+      "E9924"
+    ]
+  },
+  {
+    "url": "/product/naifu/qiangban",
+    "label": "中碳深碳户外重竹墙板（E9910）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 97,
+    "keywords": [
+      "户外重竹墙板",
+      "户外竹墙板",
+      "重竹墙板",
+      "E9910"
+    ]
+  },
+  {
+    "url": "/product/naifu/148",
+    "label": "户外重竹栏杆防护栏栅栏（E9999）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 95,
+    "keywords": [
+      "户外重竹栏杆",
+      "重竹护栏",
+      "重竹栅栏",
+      "E9999"
+    ]
+  },
+  {
+    "url": "/product/naifu/149",
+    "label": "户外重竹扶手（E9998）",
+    "category": "naifu",
+    "tier": 1,
+    "priority": 95,
+    "keywords": [
+      "户外重竹扶手",
+      "重竹扶手",
+      "E9998"
+    ]
+  },
+  {
+    "url": "/product/naiyong/bence",
+    "label": "本色侧压竹地板（E8815）",
+    "category": "naiyong",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "本色侧压竹地板",
+      "本色普竹地板",
+      "侧压竹地板",
+      "E8815"
+    ]
+  },
+  {
+    "url": "/product/naiyong/tance",
+    "label": "碳化侧压竹地板（E8806）",
+    "category": "naiyong",
+    "tier": 1,
+    "priority": 97,
+    "keywords": [
+      "碳化侧压竹地板",
+      "碳化竹地板",
+      "E8806"
+    ]
+  },
+  {
+    "url": "/product/naiyong/benpin",
+    "label": "本色平压竹地板（E8804）",
+    "category": "naiyong",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "本色平压竹地板",
+      "平压普竹地板",
+      "平压竹地板",
+      "E8804"
+    ]
+  },
+  {
+    "url": "/product/naiyong/tanpin",
+    "label": "碳化平压竹地板（E8803）",
+    "category": "naiyong",
+    "tier": 1,
+    "priority": 96,
+    "keywords": [
+      "碳化平压竹地板",
+      "E8803"
+    ]
+  },
+  {
+    "url": "/product/naijiu/5mmbenpin",
+    "label": "5mm本色平压竹表板（E7752）",
+    "category": "naijiu",
+    "tier": 1,
+    "priority": 96,
+    "keywords": [
+      "5mm竹表板",
+      "5mm本色平压竹表板",
+      "竹表板",
+      "E7752"
+    ]
+  },
+  {
+    "url": "/product/naijiu/10mmtanpin",
+    "label": "10mm碳化平压竹板材（E7711）",
+    "category": "naijiu",
+    "tier": 1,
+    "priority": 96,
+    "keywords": [
+      "10mm碳化平压竹板材",
+      "10mm竹板材",
+      "E7711"
+    ]
+  },
+  {
+    "url": "/product/naijiu/15mmbence",
+    "label": "15mm本色侧压竹板材（E7716）",
+    "category": "naijiu",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "15mm耐久家具板材",
+      "15mm本色侧压竹板材",
+      "15mm竹板材",
+      "E7716"
+    ]
+  },
+  {
+    "url": "/product/naijiu/20mmtance",
+    "label": "20mm碳化侧压竹板材（E7723）",
+    "category": "naijiu",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "20mm耐久家具板材",
+      "20mm碳化侧压竹板材",
+      "20mm竹板材",
+      "E7723"
+    ]
+  },
+  {
+    "url": "/product/shisu/129",
+    "label": "耐石SPC石塑锁扣地板4mm（E96306）",
+    "category": "shisu",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "4mm耐石SPC",
+      "石塑锁扣地板4mm",
+      "4mm石塑地板",
+      "E96306"
+    ]
+  },
+  {
+    "url": "/product/shisu/131",
+    "label": "耐石SPC石塑锁扣地板5mm（E28500）",
+    "category": "shisu",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "5mm耐石SPC",
+      "石塑锁扣地板5mm",
+      "5mm石塑地板",
+      "E28500"
+    ]
+  },
+  {
+    "url": "/product/shisu/134",
+    "label": "耐石SPC石塑锁扣地板6mm（E39012）",
+    "category": "shisu",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "6mm耐石SPC",
+      "石塑锁扣地板6mm",
+      "6mm石塑地板",
+      "E39012"
+    ]
+  },
+  {
+    "url": "/product/shisu/135",
+    "label": "耐石SPC石塑锁扣地板8mm（E361）",
+    "category": "shisu",
+    "tier": 1,
+    "priority": 98,
+    "keywords": [
+      "8mm耐石SPC",
+      "石塑锁扣地板8mm",
+      "8mm石塑地板",
+      "E361"
+    ]
+  },
+  {
+    "url": "/product/shisu/147",
+    "label": "耐石SPC石塑锁扣地板12mm（E61036）",
+    "category": "shisu",
+    "tier": 1,
+    "priority": 97,
+    "keywords": [
+      "12mm耐石SPC",
+      "石塑锁扣地板12mm",
+      "E61036"
+    ]
+  },
+  {
+    "url": "/product/naimo/",
+    "label": "宜耐耐磨系列·重竹地板",
+    "category": "naimo",
+    "tier": 2,
+    "priority": 85,
+    "keywords": [
+      "锁扣重竹地板",
+      "耐磨重竹地板",
+      "重竹锁扣地板",
+      "重竹地板"
+    ]
+  },
+  {
+    "url": "/product/naifu/",
+    "label": "宜耐耐腐系列·户外重竹地板",
+    "category": "naifu",
+    "tier": 2,
+    "priority": 85,
+    "keywords": [
+      "户外高耐重竹地板",
+      "户外重竹地板",
+      "户外竹木地板",
+      "户外竹地板",
+      "高耐重竹"
+    ]
+  },
+  {
+    "url": "/product/shisu/",
+    "label": "宜耐耐石系列·SPC石塑地板",
+    "category": "shisu",
+    "tier": 2,
+    "priority": 85,
+    "keywords": [
+      "耐石SPC地板",
+      "耐石系列",
+      "SPC石塑地板",
+      "石塑锁扣地板",
+      "石塑地板",
+      "石晶地板"
+    ]
+  },
+  {
+    "url": "/product/naijiu/",
+    "label": "宜耐耐久系列·竹家具板材",
+    "category": "naijiu",
+    "tier": 2,
+    "priority": 85,
+    "keywords": [
+      "耐久家具板材",
+      "竹家具板材",
+      "竹集成材",
+      "竹集成板",
+      "竹板材"
+    ]
+  },
+  {
+    "url": "/product/naiyong/",
+    "label": "宜耐耐用系列·普竹地板",
+    "category": "naiyong",
+    "tier": 2,
+    "priority": 80,
+    "keywords": [
+      "耐用普竹",
+      "普竹地板",
+      "室内竹地板",
+      "竹木地板",
+      "竹地板"
+    ]
+  },
+  {
+    "url": "/anli/",
+    "label": "宜耐地板工程案例实景",
+    "category": "anli",
+    "tier": 2,
+    "priority": 75,
+    "keywords": [
+      "工程案例",
+      "铺装案例"
+    ]
+  },
+  {
+    "url": "/faq/",
+    "label": "宜耐竹地板常见问题解答",
+    "category": "faq",
+    "tier": 2,
+    "priority": 75,
+    "keywords": [
+      "竹地板常见问题"
+    ]
+  },
+  {
+    "url": "/faq/dinuan",
+    "label": "竹地板适用于地热与地暖吗？",
+    "category": "faq",
+    "tier": 3,
+    "priority": 68,
+    "keywords": [
+      "水地暖",
+      "地暖环境",
+      "地暖房",
+      "地暖安装",
+      "地热"
+    ]
+  },
+  {
+    "url": "/faq/bianxing",
+    "label": "竹地板会开裂和变形吗？",
+    "category": "faq",
+    "tier": 3,
+    "priority": 68,
+    "keywords": [
+      "开裂变形",
+      "起拱鼓包",
+      "开裂和变形"
+    ]
+  },
+  {
+    "url": "/faq/beifang",
+    "label": "竹地板在北方可以使用吗？",
+    "category": "faq",
+    "tier": 3,
+    "priority": 68,
+    "keywords": [
+      "北方供暖区",
+      "北方干燥",
+      "北方地区"
+    ]
+  },
+  {
+    "url": "/faq/shengchong",
+    "label": "竹地板会生虫吗？",
+    "category": "faq",
+    "tier": 3,
+    "priority": 68,
+    "keywords": [
+      "生虫",
+      "虫蛀",
+      "防虫"
+    ]
+  },
+  {
+    "url": "/news/126-jiufang-fanxin-suokou-zhongzhu-diban-zhijie-pu",
+    "label": "旧房翻新免砸砖铺装锁扣重竹指南",
+    "category": "news",
+    "tier": 3,
+    "priority": 62,
+    "keywords": [
+      "旧房翻新",
+      "免砸砖"
+    ]
+  },
+  {
+    "url": "/news/123-spc-shisu-diban-shengchan-gongyi-pinzhi-yanshou",
+    "label": "SPC石塑地板生产工艺与品质验收指南",
+    "category": "news",
+    "tier": 3,
+    "priority": 60,
+    "keywords": [
+      "GB/T 34440-2017",
+      "B1级难燃",
+      "B1 级难燃"
+    ]
+  },
+  {
+    "url": "/news/122-yinai-suokou-zhongzhu-diban-yangchong-kangzhua",
+    "label": "锁扣重竹地板养宠抗抓耐磨选型指南",
+    "category": "news",
+    "tier": 3,
+    "priority": 60,
+    "keywords": [
+      "养猫养狗",
+      "宠物抓挠"
+    ]
+  },
+  {
+    "url": "/news/113-diban-fangchao-jingyin-didian-pe-ixpe-ruanmu",
+    "label": "地板防潮静音地垫选型对比测评",
+    "category": "news",
+    "tier": 3,
+    "priority": 60,
+    "keywords": [
+      "防潮静音地垫",
+      "静音地垫",
+      "PE防潮膜",
+      "PE 防潮膜"
+    ]
+  },
+  {
+    "url": "/news/108-diban-shoubiantiao-guodutiao-jinshu-zhumu-bikeng",
+    "label": "地板收边条与过渡条选购避坑指南",
+    "category": "news",
+    "tier": 3,
+    "priority": 60,
+    "keywords": [
+      "收边条",
+      "过渡条",
+      "扣条"
+    ]
+  },
+  {
+    "url": "/news/105-zhumu-tijiaoxian-caizhi-gaodu-tongse-dapei-zhinan",
+    "label": "竹木踢脚线材质高度与同色搭配指南",
+    "category": "news",
+    "tier": 3,
+    "priority": 60,
+    "keywords": [
+      "竹木踢脚线",
+      "踢脚线"
+    ]
+  },
+  {
+    "url": "/news/99-yinai-huwai-zhongzhu-diban-shikai-fangfu-xuanxing",
+    "label": "户外重竹地板防开裂防腐全解析",
+    "category": "news",
+    "tier": 3,
+    "priority": 60,
+    "keywords": [
+      "室外铺装",
+      "防腐耐候"
+    ]
+  },
+  {
+    "url": "/news/94-shinei-zhudiban-huanbao-biaozhun-di-jiaquan-gongyi",
+    "label": "室内竹地板环保标准与ENF级低醛工艺",
+    "category": "news",
+    "tier": 3,
+    "priority": 60,
+    "keywords": [
+      "ENF级",
+      "ENF 级",
+      "GB 18580"
+    ]
+  },
+  {
+    "url": "/news/115-dinuan-zhongzhu-diban-shice-xingneng",
+    "label": "地暖房重竹地板高温抗变形实测",
+    "category": "news",
+    "tier": 3,
+    "priority": 59,
+    "keywords": [
+      "平衡含水率",
+      "GB/T 20240-2017"
+    ]
+  }
+]

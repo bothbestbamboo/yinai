@@ -1,7 +1,7 @@
 ﻿---
-title: "室内竹地板环保标准与低醛工艺：宜耐地板ENF级守护绿色人居"
-keywords: "室内竹地板, 低醛工艺, ENF级环保标准, 宜耐地板, 重竹地板, 绿色人居"
-description: "深入解析室内竹地板环保标准与严苛低醛工艺，对照GB/T 39600-2021 ENF级及GB/T 20240-2017核心指标，详述MDI无醛胶合、高温蒸汽碳化、水性UV涂装与重竹密度、地暖选型参数，展现宜耐地板以全链路严苛品控持续守护绿色人居的实战标准。"
+title: "[室内竹地板](/product/naiyong/)环保标准与低醛工艺：宜耐地板ENF级守护绿色人居"
+keywords: "室内竹地板, 低醛工艺, ENF级环保标准, 宜耐地板, [重竹地板](/product/naimo/), 绿色人居"
+description: "深入解析室内竹地板环保标准与严苛低醛工艺，对照GB/T 39600-2021 ENF级及[GB/T 20240-2017](/news/115-dinuan-zhongzhu-diban-shice-xingneng)核心指标，详述MDI无醛胶合、高温蒸汽碳化、水性UV涂装与重竹密度、地暖选型参数，展现宜耐地板以全链路严苛品控持续守护绿色人居的实战标准。"
 slugName: "94-shinei-zhudiban-huanbao-biaozhun-di-jiaquan-gongyi"
 pubDate: "2026-11-30 08:11:58"
 cover: "/d/file/news/2026/94-shinei-zhudiban-huanbao-biaozhun-fengmian.jpg"

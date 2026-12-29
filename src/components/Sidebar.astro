@@ -1,8 +1,18 @@
 ---
 import { getMainNews, getAllProducts, pickHotProducts, getNewsUrl, getProductUrl } from '../utils/content';
+import { filterDisplayableProducts } from '../utils/relatedProducts';
+
+interface Props {
+  excludeSlugs?: string[];
+}
+
+const { excludeSlugs = [] } = Astro.props;
+const excludeSet = new Set(excludeSlugs);
 
 const latestNews = (await getMainNews()).slice(0, 7);
-const allProducts = await getAllProducts();
+const allProducts = filterDisplayableProducts(await getAllProducts()).filter(
+  (p) => !excludeSet.has(p.data.slugName)
+);
 const hotProducts = pickHotProducts(allProducts, 6);
 ---
 <aside class="com-left">
