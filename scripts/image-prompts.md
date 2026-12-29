@@ -65,3 +65,19 @@ Editorial architectural interior photography in 16:9 widescreen aspect ratio, br
 ```
 
 ---
+
+## 第 127 篇 | 复式楼梯踏步用竹木好不好？厚度选型、防滑处理与日常应用解析
+
+- **发布时间**：2026-12-30 04:14:24（生成模型：`Pro`）
+- **对应 Slug**：`127-fushi-louti-tabu-zhumu-houdu-fanghua`
+- **博文路径**：`src/content/news/127-fushi-louti-tabu-zhumu-houdu-fanghua.md`
+- **图片名称**：`127-fushi-louti-tabu-zhumu-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/127-fushi-louti-tabu-zhumu-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/127-fushi-louti-tabu-zhumu-houdu-fanghua`
+- **16:9 封面图制作提示词**：
+
+```text
+Wide-angle architectural interior photograph of a modern duplex home staircase crafted with carbonized strand-woven and side-pressed bamboo stair treads, rich warm caramel-brown bamboo grain with subtle micro-chamfered bullnose front edges and two discreet shallow anti-slip grooves near each tread nosing, seamless matching bamboo flooring extending onto the upper landing and lower floor, minimalist matte black steel handrail and frameless clear glass balustrade, soft natural morning daylight streaming through tall floor-to-ceiling windows across warm off-white plaster walls, crisp depth of field highlighting tactile matte wood-bamboo texture, shot on 24mm tilt-shift architectural lens, editorial magazine lighting, ultra realistic photography, no text, no words, no letters, no logo, no watermark
+```
+
+---
