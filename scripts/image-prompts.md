@@ -65,3 +65,19 @@ Wide-angle architectural interior photograph of a modern duplex home staircase c
 ```
 
 ---
+
+## 第 128 篇 | 学校教室地面怎么选？9mm耐石SPC地板抗冲击与安全验收要点
+
+- **发布时间**：2026-12-31 04:05:48（生成模型：`Pro`）
+- **对应 Slug**：`128-xuexiao-jiaoshi-9mm-naishi-spc-kangchongji-yanshou`
+- **博文路径**：`src/content/news/128-xuexiao-jiaoshi-9mm-naishi-spc-kangchongji-yanshou.md`
+- **图片名称**：`128-xuexiao-jiaoshi-9mm-naishi-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/128-xuexiao-jiaoshi-9mm-naishi-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/128-xuexiao-jiaoshi-9mm-naishi-spc-kangchongji-yanshou`
+- **16:9 封面图制作提示词**：
+
+```text
+Photorealistic architectural interior photograph of a bright modern Chinese school classroom featuring matte warm-gray oak wood-grain 9mm SPC stone-plastic interlocking flooring, generous natural daylight pouring through tall side windows, neat rows of birchwood and powder-coated steel student desks and chairs, clean acoustic ceiling, crisp detail showing the seamless matte anti-slip wood texture across the floor, balanced natural color temperature, wide-angle architectural lens, 16:9 widescreen composition, ultra-sharp editorial photography, no text, no words, no letters, no logos, no watermark
+```
+
+---
