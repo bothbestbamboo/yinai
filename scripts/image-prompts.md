@@ -81,3 +81,19 @@ Photorealistic architectural interior photograph of a bright modern Chinese scho
 ```
 
 ---
+
+## 第 129 篇 | 租房改造平压竹地板方案：低成本提升地面质感的选型与铺装指南
+
+- **发布时间**：2027-01-01 04:06:58（生成模型：`Pro`）
+- **对应 Slug**：`129-zufang-gaizao-pingya-zhudiban-dichengben-zhigan`
+- **博文路径**：`src/content/news/129-zufang-gaizao-pingya-zhudiban-dichengben-zhigan.md`
+- **图片名称**：`129-zufang-gaizao-pingya-zhudiban-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/129-zufang-gaizao-pingya-zhudiban-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/129-zufang-gaizao-pingya-zhudiban-dichengben-zhigan`
+- **16:9 封面图制作提示词**：
+
+```text
+Photorealistic wide-angle architectural interior photograph of a freshly renovated minimalist modern Chinese rental studio bedroom featuring pale natural honey-beige flat-pressed bamboo flooring with clean wide horizontal planks, subtle visible natural bamboo nodes, and soft satin-matte finish, generous morning sunlight streaming through sheer white linen curtains onto crisp off-white walls and clean white baseboards, low-profile natural oak bed dressed in oatmeal linen bedding, minimalist round wooden stool, a small potted monstera plant in the corner, warm serene lived-in aesthetic with crisp floor grain texture clearly visible, shot on 24mm architectural lens, balanced natural color grading, 16:9 widescreen composition, ultra-sharp editorial magazine photography, no text, no words, no letters, no logo, no watermark
+```
+
+---
