@@ -39,7 +39,7 @@ function lazyLoadContentImages() {
   };
 }
 
-function generateBaiduSitemap() {
+function generateBaiduSitemapAndCanonical() {
   const SITE = 'https://www.yinai.cn';
   const IGNORE_FILE_RE =
     /^(404\.html|baidu_verify.*|google[a-z0-9]+\.html|sogousiteverification.*|360.*|shenma.*|yandex.*|BingSiteAuth.*)$/i;
@@ -53,11 +53,12 @@ function generateBaiduSitemap() {
       .replace(/'/g, '&apos;');
 
   return {
-    name: 'generate-baidu-sitemap',
+    name: 'generate-baidu-sitemap-and-canonical',
     hooks: {
       'astro:build:done': ({ dir }) => {
         const distDir = fileURLToPath(dir);
         const urls = new Set();
+        let canonicalAdded = 0;
 
         const walk = (currentDir) => {
           for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
@@ -78,7 +79,16 @@ function generateBaiduSitemap() {
               } else {
                 pathname = `/${rel.slice(0, -'.html'.length)}`;
               }
-              urls.add(`${SITE}${pathname}`);
+
+              const fullUrl = `${SITE}${pathname}`;
+              urls.add(fullUrl);
+
+              const html = fs.readFileSync(fullPath, 'utf8');
+              if (!/<link\s+[^>]*rel=["']canonical["']/i.test(html) && /<\/head>/i.test(html)) {
+                const canonicalTag = `<link rel="canonical" href="${xmlEscape(fullUrl)}">`;
+                fs.writeFileSync(fullPath, html.replace(/<\/head>/i, `${canonicalTag}</head>`), 'utf8');
+                canonicalAdded++;
+              }
             }
           }
         };
@@ -113,7 +123,9 @@ function generateBaiduSitemap() {
           fs.writeFileSync(robotsPath, `User-agent: *\nAllow: /\n\n${sitemapLine}\n`, 'utf8');
         }
 
-        console.log(`[sitemap] 已自动生成 sitemap.xml，共收录 ${sortedUrls.length} 条链接`);
+        console.log(
+          `[seo] 已生成 sitemap.xml（${sortedUrls.length} 条链接），并为 ${canonicalAdded} 个页面补全 canonical 标签`
+        );
       },
     },
   };
@@ -131,5 +143,5 @@ export default defineConfig({
       remarkPlugins: [[remarkGfm, { singleTilde: false }]],
     }),
   },
-  integrations: [lazyLoadContentImages(), generateBaiduSitemap()],
+  integrations: [lazyLoadContentImages(), generateBaiduSitemapAndCanonical()],
 });

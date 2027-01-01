@@ -7,7 +7,7 @@ export const SITE = {
   email: 'info@dazhuhai.com',
   address: '浙江安吉县天荒坪生态功能区雅风大道',
   beianGongan: '浙公网安备: 33052302000414号',
-  beianIcp: '网站备案: 皖ICP备12007097号',
+  beianIcp: '网站备案: 皖ICP备10015397号-9',
 };
 
 export const PRODUCT_SERIES = [
