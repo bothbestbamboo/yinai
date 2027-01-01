@@ -39,6 +39,86 @@ function lazyLoadContentImages() {
   };
 }
 
+function generateBaiduSitemap() {
+  const SITE = 'https://www.yinai.cn';
+  const IGNORE_FILE_RE =
+    /^(404\.html|baidu_verify.*|google[a-z0-9]+\.html|sogousiteverification.*|360.*|shenma.*|yandex.*|BingSiteAuth.*)$/i;
+
+  const xmlEscape = (str) =>
+    str
+      .replace(/&/g, '&amp;')
+      .replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;')
+      .replace(/'/g, '&apos;');
+
+  return {
+    name: 'generate-baidu-sitemap',
+    hooks: {
+      'astro:build:done': ({ dir }) => {
+        const distDir = fileURLToPath(dir);
+        const urls = new Set();
+
+        const walk = (currentDir) => {
+          for (const entry of fs.readdirSync(currentDir, { withFileTypes: true })) {
+            if (entry.name.startsWith('_') || entry.name.startsWith('.')) continue;
+            const fullPath = path.join(currentDir, entry.name);
+            if (entry.isDirectory()) {
+              if (entry.name === '404') continue;
+              walk(fullPath);
+            } else if (entry.name.endsWith('.html')) {
+              if (IGNORE_FILE_RE.test(entry.name)) continue;
+
+              const rel = path.relative(distDir, fullPath).replace(/\\/g, '/');
+              let pathname = '';
+              if (rel === 'index.html') {
+                pathname = '/';
+              } else if (rel.endsWith('/index.html')) {
+                pathname = `/${rel.slice(0, -'index.html'.length)}`;
+              } else {
+                pathname = `/${rel.slice(0, -'.html'.length)}`;
+              }
+              urls.add(`${SITE}${pathname}`);
+            }
+          }
+        };
+
+        walk(distDir);
+
+        const sortedUrls = [...urls].sort((a, b) => {
+          if (a === `${SITE}/`) return -1;
+          if (b === `${SITE}/`) return 1;
+          return a.localeCompare(b);
+        });
+
+        const today = new Date(Date.now() + 8 * 3600 * 1000).toISOString().slice(0, 10);
+        const xmlBody = sortedUrls
+          .map(
+            (u) =>
+              `  <url>\n    <loc>${xmlEscape(u)}</loc>\n    <lastmod>${today}</lastmod>\n  </url>`
+          )
+          .join('\n');
+
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${xmlBody}\n</urlset>\n`;
+        fs.writeFileSync(path.join(distDir, 'sitemap.xml'), xml, 'utf8');
+
+        const robotsPath = path.join(distDir, 'robots.txt');
+        const sitemapLine = `Sitemap: ${SITE}/sitemap.xml`;
+        if (fs.existsSync(robotsPath)) {
+          const robots = fs.readFileSync(robotsPath, 'utf8');
+          if (!/^\s*Sitemap:/im.test(robots)) {
+            fs.writeFileSync(robotsPath, `${robots.trimEnd()}\n\n${sitemapLine}\n`, 'utf8');
+          }
+        } else {
+          fs.writeFileSync(robotsPath, `User-agent: *\nAllow: /\n\n${sitemapLine}\n`, 'utf8');
+        }
+
+        console.log(`[sitemap] 已自动生成 sitemap.xml，共收录 ${sortedUrls.length} 条链接`);
+      },
+    },
+  };
+}
+
 export default defineConfig({
   site: 'https://www.yinai.cn',
   build: {
@@ -51,5 +131,5 @@ export default defineConfig({
       remarkPlugins: [[remarkGfm, { singleTilde: false }]],
     }),
   },
-  integrations: [lazyLoadContentImages()],
+  integrations: [lazyLoadContentImages(), generateBaiduSitemap()],
 });
