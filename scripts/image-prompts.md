@@ -2,22 +2,6 @@
 
 > 说明：以下图片已使用占位图自动生成对应文件名并写入博文。本地生图（16:9 比例）完成后，直接按对应文件名覆盖保存至 `public/d/file/news/2026/` 目录即可。
 
-## 第 124 篇 | 大尺寸餐桌茶几怎么选板？30mm耐久家具板抗弯性能与封边解析
-
-- **发布时间**：2026-12-27 04:17:31（生成模型：`Pro`）
-- **对应 Slug**：`124-yinai-naijiu-jiajubancai-canzhuo-chaji-fengbian`
-- **博文路径**：`src/content/news/124-yinai-naijiu-jiajubancai-canzhuo-chaji-fengbian.md`
-- **图片名称**：`124-yinai-naijiu-jiajubancai-canzhuo-fengmian.jpg`
-- **图片保存路径**：`public/d/file/news/2026/124-yinai-naijiu-jiajubancai-canzhuo-fengmian.jpg`
-- **官网预览地址**：`https://www.yinai.cn/news/124-yinai-naijiu-jiajubancai-canzhuo-chaji-fengbian`
-- **16:9 封面图制作提示词**：
-
-```text
-Editorial architectural interior photography in 16:9 widescreen aspect ratio, bright contemporary minimalist dining room showcasing a large 2400mm dining table crafted from 30mm thick warm carbonized laminated bamboo furniture board, crisp 45-degree chamfered open-edge detail clearly revealing tightly pressed orthogonal cross-laminated bamboo grain layers coated with silky matte waterborne finish. Natural morning sunlight streaming across wide sheer curtains illuminates subtle low-gloss surface grain, a sleek ceramic vase and two stoneware bowls resting calmly on the tabletop, matte black steel trestle legs anchored underneath. In the softly sunlit background, a coordinated low minimalist coffee table with rounded R4mm bullnose edges rests on light warm bamboo flooring. A compact brushed matte material sample card positioned unobtrusively near the foreground table corner subtly reads 'YINAI 宜耐地板' in deep slate gray. Shot on full-frame 35mm lens, shallow depth of field focused on the 30mm laminated edge profile and tabletop texture, realistic soft shadows, balanced magazine catalog composition, crisp natural colors, no cluttered floating graphics, no watermarks.
-```
-
----
-
 ## 第 125 篇 | 工程项目方看重花色库？宜耐耐石SPC地板多纹理定制优势解析
 
 - **发布时间**：2026-12-28 04:18:09（生成模型：`Pro`）
