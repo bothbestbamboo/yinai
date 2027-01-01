@@ -81,3 +81,19 @@ Photorealistic wide-angle architectural interior photograph of a freshly renovat
 ```
 
 ---
+
+## 第 130 篇 | 设计师选宜耐耐久家具板材的5大理由：全厚度规格与质感平衡
+
+- **发布时间**：2027-01-02 04:11:28（生成模型：`Pro`）
+- **对应 Slug**：`130-shejishi-yinai-naijiu-jiajubancai-quanhoudu-zhigan`
+- **博文路径**：`src/content/news/130-shejishi-yinai-naijiu-jiajubancai-quanhoudu-zhigan.md`
+- **图片名称**：`130-shejishi-yinai-naijiu-jiajubancai-fengmian.jpg`
+- **图片保存路径**：`public/d/file/news/2026/130-shejishi-yinai-naijiu-jiajubancai-fengmian.jpg`
+- **官网预览地址**：`https://www.yinai.cn/news/130-shejishi-yinai-naijiu-jiajubancai-quanhoudu-zhigan`
+- **16:9 封面图制作提示词**：
+
+```text
+Photorealistic 16:9 architectural editorial photograph of an interior designer studio workbench displaying neatly arranged bamboo furniture board thickness sample stacks ranging from slim 5mm veneers to thick 40mm laminated solid bamboo slabs, showcasing both pale natural blonde and warm caramelized carbonized amber tones in clean flat-pressed and fine side-pressed grain patterns. Visible crisp multi-layer cross-laminated bamboo edge profiles with fine orthogonal grain symmetry. Beside the bamboo blocks lie minimal brushed brass hardware samples, matte fabric swatches, and blank architectural blueprint sheets on a light travertine table. Soft natural morning daylight streaming through sheer studio curtains, shallow depth of field, calm minimalist studio aesthetic, shot on 50mm full-frame camera, crisp textures, balanced neutral shadows, no text, no words, no letters, no watermark
+```
+
+---
